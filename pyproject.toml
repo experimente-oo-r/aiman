@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,8 +7,15 @@ name = "aimancli"
 version = "0.2.0"
 description = "Tiny on-device models that turn plain-English intent into Linux commands"
 readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 requires-python = ">=3.9"
 dependencies = ["scikit-learn>=1.2", "joblib"]
+
+[project.urls]
+Homepage = "https://github.com/experimente-oo-r/aiman"
+Source = "https://github.com/experimente-oo-r/aiman"
+Issues = "https://github.com/experimente-oo-r/aiman/issues"
 
 [project.optional-dependencies]
 dev = ["pytest"]

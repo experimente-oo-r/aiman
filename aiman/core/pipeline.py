@@ -1,6 +1,7 @@
 """Tool-agnostic pipeline: dataset -> slot labels -> train -> evaluate -> predict.
 
-Files live under $AIMAN_HOME (default: the repo root):
+Files live under $AIMAN_HOME. Default: the repo root when run from a source checkout,
+otherwise $XDG_DATA_HOME/aiman (usually ~/.local/share/aiman) for pip installs.
   data/<tool>/{train,val}.jsonl      models/<tool>/{tagger,classifiers}.joblib
 """
 import json
@@ -12,7 +13,15 @@ import joblib
 
 from aiman.core import classifiers, tagger
 
-HOME = Path(os.environ.get("AIMAN_HOME", Path(__file__).resolve().parents[2]))
+def _default_home():
+    repo = Path(__file__).resolve().parents[2]
+    if (repo / "pyproject.toml").exists():          # running from a source checkout
+        return repo
+    xdg = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share"
+    return Path(xdg) / "aiman"
+
+
+HOME = Path(os.environ.get("AIMAN_HOME") or _default_home())
 
 
 def data_dir(tool):
@@ -65,6 +74,8 @@ def label(tool, row):
 
 # ---------------------------------------------------------------- 2. train
 def train(tool):
+    if not (data_dir(tool) / "train.jsonl").exists():
+        build_dataset(tool)
     rows = [r for r in _read(data_dir(tool) / "train.jsonl") if r["slots"]]
     tg = tagger.train(rows)
     clf = classifiers.train([r["instruction"] for r in rows],
@@ -82,7 +93,7 @@ class Predictor:
     def __init__(self, tool):
         md = model_dir(tool)
         if not (md / "tagger.joblib").exists():
-            raise SystemExit(f"aiman: no models for '{tool.name}'. Run: aiman train {tool.name}")
+            raise SystemExit(f"aiman: no models for '{tool.name}'. Run: aiman all {tool.name}")
         self.tool = tool
         self.tagger = joblib.load(md / "tagger.joblib")
         self.clf = joblib.load(md / "classifiers.joblib")
