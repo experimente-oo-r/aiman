@@ -1,0 +1,5386 @@
+{
+ "aiman": {
+  "sets": {
+   "val (templated)": [
+    {
+     "id": "val-0",
+     "intent": "locate git repositories in /var/log",
+     "references": [
+      "find /var/log -type d -name .git -prune | xargs -n1 dirname"
+     ],
+     "pred": "find /var/log -type f",
+     "ms": 22.98898400476901,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-1",
+     "intent": "Search for files over 1g across the entire filesystem",
+     "references": [
+      "find / -type f -size +1G"
+     ],
+     "pred": "find / -type f -size +1G",
+     "ms": 24.36176599439932,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-2",
+     "intent": "find C source files under /usr/bin contain api_key",
+     "references": [
+      "find /usr/bin -type f -name '*.c' -exec grep -l 'api_key' {} +"
+     ],
+     "pred": "find /usr/bin -type f -name '*.c' -exec grep -l 'api_key' {} +",
+     "ms": 22.54720500059193,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-3",
+     "intent": "which are the C source files from root",
+     "references": [
+      "find / -type f -name '*.c'"
+     ],
+     "pred": "find / -type f -name '*.c'",
+     "ms": 24.470985001244117,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-4",
+     "intent": "locate files readable and writable by owner and group and readable by others in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -perm -664"
+     ],
+     "pred": "find /usr/bin -type f -perm -664",
+     "ms": 25.55484900221927,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-5",
+     "intent": "find just one README.md in cwd",
+     "references": [
+      "find . -name 'README.md' -print -quit"
+     ],
+     "pred": "find . -name 'README.md' -print -quit",
+     "ms": 29.376926002441905,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-6",
+     "intent": "find all .md files in /home",
+     "references": [
+      "find /home -type f -name '*.md'"
+     ],
+     "pred": "find /home -type f -name '*.md'",
+     "ms": 30.012529998202808,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-7",
+     "intent": "locate python scripts modified in the last 10 minutes in /var/log",
+     "references": [
+      "find /var/log -type f -name '*.py' -mmin -10"
+     ],
+     "pred": "find /var/log -type f -name '*.py' -mmin -10",
+     "ms": 25.834038999164477,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-8",
+     "intent": "number of python scripts under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.py' | wc -l"
+     ],
+     "pred": "find /usr/bin -type f -name '*.py' | wc -l",
+     "ms": 25.272496000980027,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-9",
+     "intent": "Get .js files in /srv/www but skip __pycache__",
+     "references": [
+      "find /srv/www -name __pycache__ -prune -o -type f -name '*.js' -print"
+     ],
+     "pred": "find /srv/www -name __pycache__ -prune -o -type f -name '*.js' -print",
+     "ms": 22.42139000009047,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-10",
+     "intent": "show me the 5 most recently modified files under /home",
+     "references": [
+      "find /home -type f -printf '%T@ %p\\n' | sort -rn | head -n 5"
+     ],
+     "pred": "find /home -type f -printf '%T@ %p\\n' | sort -rn | head -n 5",
+     "ms": 22.65585200075293,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-11",
+     "intent": "total size of all .yaml files in /var/log",
+     "references": [
+      "find /var/log -type f -name '*.yaml' -print0 | du -ch --files0-from=- | tail -n 1"
+     ],
+     "pred": "find /var/log -type f -name '*.yaml' -print0 | du -ch --files0-from=- | tail -n 1",
+     "ms": 21.785402997920755,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-12",
+     "intent": "copy all temp files under /tmp to ~/copies",
+     "references": [
+      "find /tmp -type f -name '*.tmp' -exec cp {} ~/copies \\;"
+     ],
+     "pred": "find /tmp -type f -name '*.tmp' -exec cp {} ~/copies \\;",
+     "ms": 22.099396999692544,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-13",
+     "intent": "find all JSON files changed in the past 30 minutes across the entire filesystem",
+     "references": [
+      "find / -type f -name '*.json' -mmin -30"
+     ],
+     "pred": "find / -type f -name '*.json' -mmin -30",
+     "ms": 23.436424999090377,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-14",
+     "intent": "Find all files between 10mb and 100mb under /tmp",
+     "references": [
+      "find /tmp -type f -size +10M -size -100M"
+     ],
+     "pred": "find /tmp -type f -size +10M -size -100M",
+     "ms": 22.10989699960919,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-15",
+     "intent": "list all immediate subdirectories in home",
+     "references": [
+      "find ~ -mindepth 1 -maxdepth 1 -type d"
+     ],
+     "pred": "find ~ -mindepth 1 -maxdepth 1 -type d",
+     "ms": 21.64405499934219,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-16",
+     "intent": "locate all soft links in /home",
+     "references": [
+      "find /home -type l"
+     ],
+     "pred": "find /home -type l",
+     "ms": 21.485202996700536,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-17",
+     "intent": "search for files more than 100 megabytes in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -size +100M"
+     ],
+     "pred": "find /usr/bin -type f -size +100M",
+     "ms": 22.459453997726087,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-18",
+     "intent": "show me temp files edited this week in /tmp",
+     "references": [
+      "find /tmp -type f -name '*.tmp' -mtime -7"
+     ],
+     "pred": "find /tmp -type f -name '*.tmp' -mtime -7",
+     "ms": 24.567357999330852,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-19",
+     "intent": "which are the PNG images in home no deeper than 3 levels",
+     "references": [
+      "find ~ -maxdepth 3 -type f -name '*.png'"
+     ],
+     "pred": "find ~ -maxdepth 3 -type f -name '*.png'",
+     "ms": 27.38065599987749,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-20",
+     "intent": "give me .bak files larger than 500MB in this folder",
+     "references": [
+      "find . -type f -name '*.bak' -size +500M"
+     ],
+     "pred": "find . -type f -name '*.bak' -size +500M",
+     "ms": 29.244299003039487,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-21",
+     "intent": "move all markdown files in /opt to ~/archive",
+     "references": [
+      "find /opt -type f -name '*.md' -exec mv -t ~/archive {} +"
+     ],
+     "pred": "find /opt -type f -name '*.md' -exec mv -t ~/archive {} +",
+     "ms": 22.46000499872025,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-22",
+     "intent": "clean up all .txt files under the current dir",
+     "references": [
+      "find . -type f -name '*.txt' -delete"
+     ],
+     "pred": "find . -type f -name '*.txt' -delete",
+     "ms": 22.103202994912863,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-23",
+     "intent": "delete empty directories in /etc",
+     "references": [
+      "find /etc -type d -empty -delete"
+     ],
+     "pred": "find /etc -type d -empty -delete",
+     "ms": 21.557277999818325,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-24",
+     "intent": "Save a list of files over 100mb in /opt to files.txt",
+     "references": [
+      "find /opt -type f -size +100M -fprint files.txt"
+     ],
+     "pred": "find /opt -type f -size +100M -fprint files.txt",
+     "ms": 22.233039999264292,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-25",
+     "intent": "locate anything named like *cache* in /usr/bin",
+     "references": [
+      "find /usr/bin -name '*cache*'"
+     ],
+     "pred": "find /usr/bin",
+     "ms": 21.971096000925172,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-26",
+     "intent": "show me files under any migrations directory under /home",
+     "references": [
+      "find /home -type f -path '*/migrations/*'"
+     ],
+     "pred": "find /home -type f",
+     "ms": 22.10557699436322,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-27",
+     "intent": "delete .json files not accessed in 90 days in the config directory /etc",
+     "references": [
+      "find /etc -type f -name '*.json' -atime +90 -delete"
+     ],
+     "pred": "find /etc -type f -name '*.json' -atime +90 -delete",
+     "ms": 22.87767500092741,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-28",
+     "intent": "which are the just the file names without directories in /tmp",
+     "references": [
+      "find /tmp -type f -printf '%f\\n'"
+     ],
+     "pred": "find /tmp -type f -printf '%f\\n'",
+     "ms": 22.350252998876385,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-29",
+     "intent": "find all regular files in /var/log",
+     "references": [
+      "find /var/log -type f"
+     ],
+     "pred": "find /var/log -type f",
+     "ms": 21.44689700071467,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-30",
+     "intent": "Locate files less than 10 kilobytes in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -size -10k"
+     ],
+     "pred": "find /usr/bin -type f -size -10k",
+     "ms": 22.17080200352939,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-31",
+     "intent": "which are the files with their octal permissions and owner in the config directory /etc",
+     "references": [
+      "find /etc -type f -printf '%#m %u %p\\n'"
+     ],
+     "pred": "find /etc -type f -printf '%#m %u %p\\n'",
+     "ms": 23.83265299431514,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-32",
+     "intent": "look for backup files not modified in 30 days under /etc",
+     "references": [
+      "find /etc -type f -name '*.bak' -mtime +30"
+     ],
+     "pred": "find /etc -type f -name '*.bak' -mtime +30",
+     "ms": 23.064692002662923,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-33",
+     "intent": "give me the 5 most recently modified files inside /var/log",
+     "references": [
+      "find /var/log -type f -printf '%T@ %p\\n' | sort -rn | head -n 5"
+     ],
+     "pred": "find /var/log -type f -printf '%T@ %p\\n' | sort -rn | head -n 5",
+     "ms": 22.522238999954425,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-34",
+     "intent": "List all .txt files not accessed in 90 days in the config directory /etc",
+     "references": [
+      "find /etc -type f -name '*.txt' -atime +90"
+     ],
+     "pred": "find /etc -type f -name '*.txt' -atime +90",
+     "ms": 22.8959300002316,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-35",
+     "intent": "list all dangling symbolic links in /srv/www",
+     "references": [
+      "find /srv/www -xtype l"
+     ],
+     "pred": "find /srv/www -type l",
+     "ms": 22.112871003628243,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-36",
+     "intent": "number of markdown files in /srv/www",
+     "references": [
+      "find /srv/www -type f -name '*.md' | wc -l"
+     ],
+     "pred": "find /srv/www -type f -name '*.md' | wc -l",
+     "ms": 21.836403000634164,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-37",
+     "intent": "move all MP4 videos in the current directory to ~/archive",
+     "references": [
+      "find . -type f -name '*.mp4' -exec mv -t ~/archive {} +"
+     ],
+     "pred": "find . -type f -name '*.mp4' -exec mv -t ~/archive {} +",
+     "ms": 22.363240001141094,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-38",
+     "intent": "find files between 10MB and 100MB under /opt",
+     "references": [
+      "find /opt -type f -size +10M -size -100M"
+     ],
+     "pred": "find /opt -type f -size +10M -size -100M",
+     "ms": 21.87942800082965,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-39",
+     "intent": "find files between 100MB and 1GB in the temp directory",
+     "references": [
+      "find /tmp -type f -size +100M -size -1G"
+     ],
+     "pred": "find /tmp -type f -size +100M -size -1G",
+     "ms": 23.318444000324234,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-40",
+     "intent": "list JSON files under src",
+     "references": [
+      "find src -type f -name '*.json'"
+     ],
+     "pred": "find src -type f -name '*.json'",
+     "ms": 21.68202200118685,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-41",
+     "intent": "Find all markdown files under /etc excluding .git",
+     "references": [
+      "find /etc -name .git -prune -o -type f -name '*.md' -print"
+     ],
+     "pred": "find /etc -name .git -prune -o -type f -name '*.md' -print",
+     "ms": 22.004298996762373,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-42",
+     "intent": "find all files that are not .py files in the config directory /etc",
+     "references": [
+      "find /etc -type f ! -name '*.py'"
+     ],
+     "pred": "find /etc -type f ! -name '*.py'",
+     "ms": 22.46923300117487,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-43",
+     "intent": "list all empty folders in the temp directory",
+     "references": [
+      "find /tmp -type d -empty"
+     ],
+     "pred": "find /tmp -type d -empty",
+     "ms": 21.863580994249787,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-44",
+     "intent": "list all .html pages under a megabyte in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.html' -size -1M"
+     ],
+     "pred": "find /usr/bin -type f -name '*.html' -size -1M",
+     "ms": 22.961627000768203,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-45",
+     "intent": "Set permissions 600 on all files under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -exec chmod 600 {} +"
+     ],
+     "pred": "find /srv/www -type f -exec chmod 600 {} +",
+     "ms": 23.02645300369477,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-46",
+     "intent": "show me files that are not compressed .gz files under /opt?",
+     "references": [
+      "find /opt -type f ! -name '*.gz'"
+     ],
+     "pred": "find /opt -type f ! -name '*.gz'",
+     "ms": 22.22736599651398,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-47",
+     "intent": "list with sizes files larger than 50KB in /opt?",
+     "references": [
+      "find /opt -type f -size +50k -exec ls -lh {} +"
+     ],
+     "pred": "find /opt -type f -size +50k -exec ls -lh {} +",
+     "ms": 22.098389999882784,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-48",
+     "intent": "delete empty directories in home",
+     "references": [
+      "find ~ -type d -empty -delete"
+     ],
+     "pred": "find ~ -type d -empty -delete",
+     "ms": 22.12101400073152,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-49",
+     "intent": "show me just the file names without directories under /tmp",
+     "references": [
+      "find /tmp -type f -printf '%f\\n'"
+     ],
+     "pred": "find /tmp -type f -printf '%f\\n'",
+     "ms": 22.92034400306875,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-50",
+     "intent": "Delete all core files from root safely handling spaces in names",
+     "references": [
+      "find / -name 'core' -type f -print0 | xargs -0 rm -f"
+     ],
+     "pred": "find / -type f -name 'core' -print0 | xargs -0 rm -f",
+     "ms": 22.46549200208392,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-51",
+     "intent": "find all all FIFOs in /usr/bin",
+     "references": [
+      "find /usr/bin -type p"
+     ],
+     "pred": "find /usr/bin -type p",
+     "ms": 21.28897200600477,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-52",
+     "intent": "search for files in group staff under the web root /srv/www",
+     "references": [
+      "find /srv/www -group staff"
+     ],
+     "pred": "find /srv/www -group staff",
+     "ms": 22.433949998230673,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-53",
+     "intent": "give me files belonging to user root in /opt",
+     "references": [
+      "find /opt -user root"
+     ],
+     "pred": "find /opt -user root",
+     "ms": 21.858421998331323,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-54",
+     "intent": "Get files not owned by nobody in the temp directory",
+     "references": [
+      "find /tmp -type f ! -user nobody"
+     ],
+     "pred": "find /tmp -type f ! -user nobody",
+     "ms": 22.546357999090105,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-55",
+     "intent": "search for files older than last_backup under /home",
+     "references": [
+      "find /home -type f ! -newer last_backup"
+     ],
+     "pred": "find /home -type f",
+     "ms": 22.121838002931327,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-56",
+     "intent": "show me files and folders accessed in the last day from root",
+     "references": [
+      "find / -atime -1"
+     ],
+     "pred": "find / -atime -1",
+     "ms": 22.437708998040762,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-57",
+     "intent": "find .txt files everywhere",
+     "references": [
+      "find / -type f -name '*.txt'"
+     ],
+     "pred": "find / -type f -name '*.txt'",
+     "ms": 21.207400001003407,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-58",
+     "intent": "find all .json files modified in the last hour under /etc",
+     "references": [
+      "find /etc -type f -name '*.json' -mmin -60"
+     ],
+     "pred": "find /etc -type f -name '*.json' -mmin -60",
+     "ms": 22.847398002340924,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-59",
+     "intent": "locate files whose status changed in the last 15 minutes under /home",
+     "references": [
+      "find /home -type f -cmin -15"
+     ],
+     "pred": "find /home -type f -cmin -15",
+     "ms": 22.496479999972507,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-60",
+     "intent": "list files modified since midnight in this folder",
+     "references": [
+      "find . -daystart -type f -mtime 0"
+     ],
+     "pred": "find . -daystart -type f -mtime 0",
+     "ms": 22.006448998581618,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-61",
+     "intent": "Which are the files writable by both owner and group across the entire filesystem",
+     "references": [
+      "find / -type f -perm -u+w,g+w"
+     ],
+     "pred": "find / -type f -perm -u+w,g+w",
+     "ms": 23.417019998305477,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-62",
+     "intent": "find all folders under /tmp",
+     "references": [
+      "find /tmp -type d"
+     ],
+     "pred": "find /tmp -type d",
+     "ms": 21.29955399868777,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-63",
+     "intent": "Look for json files in this folder non-recursively",
+     "references": [
+      "find . -maxdepth 1 -type f -name '*.json'"
+     ],
+     "pred": "find . -maxdepth 1 -type f -name '*.json'",
+     "ms": 22.055741006624885,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-64",
+     "intent": "total size of all JavaScript files in /tmp",
+     "references": [
+      "find /tmp -type f -name '*.js' -print0 | du -ch --files0-from=- | tail -n 1"
+     ],
+     "pred": "find /tmp -type f -name '*.js' -print0 | du -ch --files0-from=- | tail -n 1",
+     "ms": 21.797556000819895,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-65",
+     "intent": "delete empty directories in the src directory",
+     "references": [
+      "find src -type d -empty -delete"
+     ],
+     "pred": "find src -type d -empty -delete",
+     "ms": 21.667695000360254,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-66",
+     "intent": "locate all .html and .c files in /srv/www",
+     "references": [
+      "find /srv/www -type f \\( -name '*.html' -o -name '*.c' \\)"
+     ],
+     "pred": "find /srv/www -type f \\( -name '*.html' -o -name '*.c' \\)",
+     "ms": 21.644341002684087,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-67",
+     "intent": "search for files I can read in the temp directory",
+     "references": [
+      "find /tmp -type f -readable"
+     ],
+     "pred": "find /tmp -type f -readable",
+     "ms": 22.097728004155215,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-68",
+     "intent": "show me all .tmp and .html files under /usr/bin?",
+     "references": [
+      "find /usr/bin -type f \\( -name '*.tmp' -o -name '*.html' \\)"
+     ],
+     "pred": "find /usr/bin -type f \\( -name '*.tmp' -o -name '*.html' \\)",
+     "ms": 22.24754900089465,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-69",
+     "intent": "list all hard links to data.bin on the whole system",
+     "references": [
+      "find / -samefile data.bin"
+     ],
+     "pred": "find / -type f",
+     "ms": 22.085755001171492,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-70",
+     "intent": "show me files not owned by nobody under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f ! -user nobody"
+     ],
+     "pred": "find /srv/www -type f ! -user nobody",
+     "ms": 22.333868997520767,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-71",
+     "intent": "Give me files named like img_1234.jpg in /tmp",
+     "references": [
+      "find /tmp -type f -regextype posix-extended -regex '.*/IMG_[0-9]{4}\\.jpg'"
+     ],
+     "pred": "find /tmp",
+     "ms": 21.877603998291306,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-72",
+     "intent": "Locate files accessed in the last 5 minutes inside /var/log",
+     "references": [
+      "find /var/log -type f -amin -5"
+     ],
+     "pred": "find /var/log -type f -amin -5",
+     "ms": 22.45134500117274,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-73",
+     "intent": "remove empty files under my home folder",
+     "references": [
+      "find ~ -type f -empty -delete"
+     ],
+     "pred": "find ~ -type f -empty -delete",
+     "ms": 21.524282004975248,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-74",
+     "intent": "copy all YAML files in /var/log to ~/copies",
+     "references": [
+      "find /var/log -type f -name '*.yaml' -exec cp {} ~/copies \\;"
+     ],
+     "pred": "find /var/log -type f -name '*.yaml' -exec cp {} ~/copies \\;",
+     "ms": 21.903011998801958,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-75",
+     "intent": "Search for .conf files under my home folder",
+     "references": [
+      "find ~ -type f -name '*.conf'"
+     ],
+     "pred": "find ~ -type f -name '*.conf'",
+     "ms": 21.76564300316386,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-76",
+     "intent": "look for files newer than last_backup in all home directories",
+     "references": [
+      "find /home -type f -newer last_backup"
+     ],
+     "pred": "find /home -type f",
+     "ms": 22.415644001739565,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-77",
+     "intent": "show files, directories and symlinks under /opt",
+     "references": [
+      "find /opt -type f,d,l"
+     ],
+     "pred": "find /opt -type f,d,l",
+     "ms": 22.638348003965802,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-78",
+     "intent": "locate empty files in the temp directory",
+     "references": [
+      "find /tmp -type f -empty"
+     ],
+     "pred": "find /tmp -type f -empty",
+     "ms": 21.68103300209623,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-79",
+     "intent": "show me .sh files opened within 24 hours here",
+     "references": [
+      "find . -type f -name '*.sh' -atime -1"
+     ],
+     "pred": "find . -type f -name '*.sh' -atime -1",
+     "ms": 21.973390998027753,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-80",
+     "intent": "show me files that are not gzip archives in /var/log",
+     "references": [
+      "find /var/log -type f ! -name '*.gz'"
+     ],
+     "pred": "find /var/log -type f ! -name '*.gz'",
+     "ms": 22.305027006950695,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-81",
+     "intent": "show files with mode exactly 644 in /srv/www",
+     "references": [
+      "find /srv/www -type f -perm 644"
+     ],
+     "pred": "find /srv/www -type f -perm 644",
+     "ms": 22.08208100637421,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-82",
+     "intent": "locate python scripts under the web root /srv/www following symlinks",
+     "references": [
+      "find -L /srv/www -type f -name '*.py'"
+     ],
+     "pred": "find -L /srv/www -type f -name '*.py'",
+     "ms": 22.50770400132751,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-83",
+     "intent": "list MP4 videos in the temp directory but skip __pycache__",
+     "references": [
+      "find /tmp -name __pycache__ -prune -o -type f -name '*.mp4' -print"
+     ],
+     "pred": "find /tmp -name __pycache__ -prune -o -type f -name '*.mp4' -print",
+     "ms": 23.075819000951014,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-84",
+     "intent": "get PDF documents under /home",
+     "references": [
+      "find /home -type f -name '*.pdf'"
+     ],
+     "pred": "find /home -type f -name '*.pdf'",
+     "ms": 21.26823899743613,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-85",
+     "intent": "how many .py files from root",
+     "references": [
+      "find / -type f -name '*.py' | wc -l"
+     ],
+     "pred": "find / -type f -name '*.py' | wc -l",
+     "ms": 21.513092004170176,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-86",
+     "intent": "list files starting with backup under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -name 'backup*'"
+     ],
+     "pred": "find /srv/www -type f -name 'backup*'",
+     "ms": 22.287399995548185,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-87",
+     "intent": "list all Python files inside /var/log ignoring the venv directory",
+     "references": [
+      "find /var/log -name venv -prune -o -type f -name '*.py' -print"
+     ],
+     "pred": "find /var/log -name venv -prune -o -type f -name '*.py' -print",
+     "ms": 22.166968999954406,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-88",
+     "intent": "get needle under the web root /srv/www",
+     "references": [
+      "find /srv/www -name 'needle'"
+     ],
+     "pred": "find /srv/www -name 'needle'",
+     "ms": 21.77210900117643,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-89",
+     "intent": "locate all files in ~ excluding dist and vendor",
+     "references": [
+      "find ~ \\( -name dist -o -name vendor \\) -prune -o -type f -print"
+     ],
+     "pred": "find ~ \\( -name dist -o -name vendor \\) -prune -o -type f -print",
+     "ms": 22.44952199544059,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-90",
+     "intent": "look for anything named like *draft* under my home folder",
+     "references": [
+      "find ~ -name '*draft*'"
+     ],
+     "pred": "find ~",
+     "ms": 22.373817999323364,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-91",
+     "intent": "find files whose name contains log under /usr/bin",
+     "references": [
+      "find /usr/bin -name '*log*'"
+     ],
+     "pred": "find /usr/bin -name '*log*'",
+     "ms": 22.184544999618083,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-92",
+     "intent": "find files owned by www-data bigger than 1 gigabyte in /opt",
+     "references": [
+      "find /opt -type f -user www-data -size +1G"
+     ],
+     "pred": "find /opt -type f -size +1G -user www-data",
+     "ms": 22.548539003764745,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-93",
+     "intent": "give me files and folders changed in the past 10 min in /home",
+     "references": [
+      "find /home -mmin -10"
+     ],
+     "pred": "find /home -mmin -10",
+     "ms": 22.277036994637456,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-94",
+     "intent": "list files under any config directory in /home",
+     "references": [
+      "find /home -type f -path '*/config/*'"
+     ],
+     "pred": "find /home -type f",
+     "ms": 23.09098900150275,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-95",
+     "intent": "search for empty files and directories in /srv/www",
+     "references": [
+      "find /srv/www -empty"
+     ],
+     "pred": "find /srv/www -empty",
+     "ms": 22.009519998391625,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-96",
+     "intent": "search for files that are not JPG images in /tmp",
+     "references": [
+      "find /tmp -type f ! -name '*.jpg'"
+     ],
+     "pred": "find /tmp -type f ! -name '*.jpg'",
+     "ms": 21.968363995256368,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-97",
+     "intent": "find files modified after 2026-11-01 under /home",
+     "references": [
+      "find /home -type f -newermt '2026-11-01'"
+     ],
+     "pred": "find /home -type f",
+     "ms": 21.88337899860926,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-98",
+     "intent": "which are the files modified since midnight under /opt",
+     "references": [
+      "find /opt -daystart -type f -mtime 0"
+     ],
+     "pred": "find /opt -daystart -type f -mtime 0",
+     "ms": 21.960653000860475,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-99",
+     "intent": "find PNG images with metadata changed in the past 2 days in /etc",
+     "references": [
+      "find /etc -type f -name '*.png' -ctime -2"
+     ],
+     "pred": "find /etc -type f -name '*.png' -ctime -2",
+     "ms": 23.09570400393568,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-100",
+     "intent": "find all config files under /opt following symlinks",
+     "references": [
+      "find -L /opt -type f -name '*.conf'"
+     ],
+     "pred": "find -L /opt -type f -name '*.conf'",
+     "ms": 21.93426099984208,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-101",
+     "intent": "locate anything empty inside src/",
+     "references": [
+      "find src -empty"
+     ],
+     "pred": "find src -empty",
+     "ms": 21.285143004206475,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-102",
+     "intent": "show backup files under /tmp",
+     "references": [
+      "find /tmp -type f -name '*.bak'"
+     ],
+     "pred": "find /tmp -type f -name '*.bak'",
+     "ms": 21.229140998912044,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-103",
+     "intent": "give me files in group wheel in the temp directory",
+     "references": [
+      "find /tmp -group wheel"
+     ],
+     "pred": "find /tmp -group wheel",
+     "ms": 22.072836000006646,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-104",
+     "intent": "get files with no owner in cwd?",
+     "references": [
+      "find . -nouser"
+     ],
+     "pred": "find . -type f",
+     "ms": 21.613113000057638,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-105",
+     "intent": "get files larger than 100MB in ~",
+     "references": [
+      "find ~ -type f -size +100M"
+     ],
+     "pred": "find ~ -type f -size +100M",
+     "ms": 21.393060000264086,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-106",
+     "intent": "Search for .yaml files accessed in the last 5 minutes in /etc",
+     "references": [
+      "find /etc -type f -name '*.yaml' -amin -5"
+     ],
+     "pred": "find /etc -type f -name '*.yaml' -amin -5",
+     "ms": 22.239793004700914,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-107",
+     "intent": "Find markdown files in /home contain localhost",
+     "references": [
+      "find /home -type f -name '*.md' -exec grep -l 'localhost' {} +"
+     ],
+     "pred": "find /home -type f -name '*.md' -exec grep -l 'localhost' {} +",
+     "ms": 21.60643500246806,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-108",
+     "intent": "which are the nobody's files under my home folder",
+     "references": [
+      "find ~ -user nobody"
+     ],
+     "pred": "find ~",
+     "ms": 22.041481002816,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-109",
+     "intent": "list all .iso files under my home folder at most 2 levels deep",
+     "references": [
+      "find ~ -maxdepth 2 -type f -name '*.iso'"
+     ],
+     "pred": "find ~ -maxdepth 2 -type f -name '*.iso'",
+     "ms": 22.16733399836812,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-110",
+     "intent": "give me a file named package.json under src?",
+     "references": [
+      "find src -name 'package.json'"
+     ],
+     "pred": "find src -name 'package.json'",
+     "ms": 22.277131996816024,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-111",
+     "intent": "look for files starting with draft under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name 'draft*'"
+     ],
+     "pred": "find /usr/bin -type f -name 'draft*'",
+     "ms": 22.360599003150128,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-112",
+     "intent": "list compressed .gz files under /var/log contain localhost",
+     "references": [
+      "find /var/log -type f -name '*.gz' -exec grep -l 'localhost' {} +"
+     ],
+     "pred": "find /var/log -type f -name '*.gz' -exec grep -l 'localhost' {} +",
+     "ms": 23.24464500270551,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-113",
+     "intent": "give me files with temp in the name under the web root /srv/www",
+     "references": [
+      "find /srv/www -name '*temp*'"
+     ],
+     "pred": "find /srv/www -name '*temp*'",
+     "ms": 23.4506880005938,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-114",
+     "intent": "locate .bak files inside /var/log",
+     "references": [
+      "find /var/log -type f -name '*.bak'"
+     ],
+     "pred": "find /var/log -type f -name '*.bak'",
+     "ms": 21.64504000393208,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-115",
+     "intent": "search for .sh files under /etc",
+     "references": [
+      "find /etc -type f -name '*.sh'"
+     ],
+     "pred": "find /etc -type f -name '*.sh'",
+     "ms": 21.953930998279247,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-116",
+     "intent": "search for compressed .gz files in /tmp",
+     "references": [
+      "find /tmp -type f -name '*.gz'"
+     ],
+     "pred": "find /tmp -type f -name '*.gz'",
+     "ms": 21.783547002996784,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-117",
+     "intent": "number of logs in /etc",
+     "references": [
+      "find /etc -type f -name '*.log' | wc -l"
+     ],
+     "pred": "find /etc -type f -name '*.log' | wc -l",
+     "ms": 21.149790001800284,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-118",
+     "intent": "locate the 10 largest files under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -printf '%s %p\\n' | sort -rn | head -n 10"
+     ],
+     "pred": "find /srv/www -type f -printf '%s %p\\n' | sort -rn | head -n 10",
+     "ms": 22.077402005379554,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-119",
+     "intent": "look for .txt files under my home folder",
+     "references": [
+      "find ~ -type f -name '*.txt'"
+     ],
+     "pred": "find ~ -type f -name '*.txt'",
+     "ms": 21.665431995643303,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-120",
+     "intent": "count .csv files inside src/",
+     "references": [
+      "find src -type f -name '*.csv' | wc -l"
+     ],
+     "pred": "find src -type f -name '*.csv' | wc -l",
+     "ms": 21.125724000739865,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-121",
+     "intent": "give me PNG images inside /var/log null-separated for xargs",
+     "references": [
+      "find /var/log -type f -name '*.png' -print0"
+     ],
+     "pred": "find /var/log -type f -name '*.png' -print0",
+     "ms": 22.332697997626383,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-122",
+     "intent": "list all files older than main.c under /home",
+     "references": [
+      "find /home -type f ! -newer main.c"
+     ],
+     "pred": "find /home -type f",
+     "ms": 21.864572001504712,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-123",
+     "intent": "give me .png files on the whole system",
+     "references": [
+      "find / -type f -name '*.png'"
+     ],
+     "pred": "find / -type f -name '*.png'",
+     "ms": 21.879093001189176,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-124",
+     "intent": "ls -l files larger than 50KB",
+     "references": [
+      "find . -type f -size +50k -exec ls -lh {} +"
+     ],
+     "pred": "find . -type f -size +50k -exec ls -lh {} +",
+     "ms": 21.341904997825623,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-125",
+     "intent": "find all files whose name contains 2024 in the current directory",
+     "references": [
+      "find . -name '*2024*'"
+     ],
+     "pred": "find . -name '*2024*'",
+     "ms": 22.428003001550678,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-126",
+     "intent": "locate files bigger than 1 gigabyte under /opt",
+     "references": [
+      "find /opt -type f -size +1G"
+     ],
+     "pred": "find /opt -type f -size +1G",
+     "ms": 22.13264100282686,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-127",
+     "intent": "list all files modified between 2026-01-01 and 2026-03-31 under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -newermt '2026-01-01' ! -newermt '2026-03-31'"
+     ],
+     "pred": "find /usr/bin -type f",
+     "ms": 23.54503999958979,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-128",
+     "intent": "How many directories are under src",
+     "references": [
+      "find src -type d | wc -l"
+     ],
+     "pred": "find src -type d | wc -l",
+     "ms": 21.459766001498792,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-129",
+     "intent": "show files readable and writable by owner and group and readable by others in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -perm -664"
+     ],
+     "pred": "find /usr/bin -type f -perm -664",
+     "ms": 22.89419199951226,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-130",
+     "intent": "list all files starting with old from root",
+     "references": [
+      "find / -type f -name 'old*'"
+     ],
+     "pred": "find / -type f -name 'old*'",
+     "ms": 21.64986800198676,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-131",
+     "intent": "give me files newer than build.stamp from root",
+     "references": [
+      "find / -type f -newer build.stamp"
+     ],
+     "pred": "find / -type f",
+     "ms": 21.8653150004684,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-132",
+     "intent": "get files with setuid permission in /opt",
+     "references": [
+      "find /opt -type f -perm -4000"
+     ],
+     "pred": "find /opt -type f -perm -4000",
+     "ms": 21.610383002553135,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-133",
+     "intent": "get files with mode exactly 644 in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -perm 644"
+     ],
+     "pred": "find /usr/bin -type f -perm 644",
+     "ms": 21.90870399499545,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-134",
+     "intent": "which are the files whose name contains test in the temp directory",
+     "references": [
+      "find /tmp -name '*test*'"
+     ],
+     "pred": "find /tmp -name '*test*'",
+     "ms": 25.85783100221306,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-135",
+     "intent": "which are the .txt files in /srv/www no deeper than 3 levels",
+     "references": [
+      "find /srv/www -maxdepth 3 -type f -name '*.txt'"
+     ],
+     "pred": "find /srv/www -maxdepth 3 -type f -name '*.txt'",
+     "ms": 30.143912001221906,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-136",
+     "intent": "show me temp files in the config directory /etc without recursing",
+     "references": [
+      "find /etc -maxdepth 1 -type f -name '*.tmp'"
+     ],
+     "pred": "find /etc -maxdepth 1 -type f -name '*.tmp'",
+     "ms": 28.44161599932704,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-137",
+     "intent": "find files I can't read",
+     "references": [
+      "find . -type f ! -readable"
+     ],
+     "pred": "find . -type f ! -readable",
+     "ms": 25.44452599977376,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-138",
+     "intent": "get all .sh and .js files under /usr/bin",
+     "references": [
+      "find /usr/bin -type f \\( -name '*.sh' -o -name '*.js' \\)"
+     ],
+     "pred": "find /usr/bin -type f \\( -name '*.sh' -o -name '*.js' \\)",
+     "ms": 25.42388499568915,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-139",
+     "intent": "Show files not owned by deploy in /srv/www",
+     "references": [
+      "find /srv/www -type f ! -user deploy"
+     ],
+     "pred": "find /srv/www -type f ! -user deploy",
+     "ms": 22.404953997465782,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-140",
+     "intent": "find files older than a year in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -mtime +365"
+     ],
+     "pred": "find /usr/bin -type f -mtime +365",
+     "ms": 21.61423600045964,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-141",
+     "intent": "which C source files contain password",
+     "references": [
+      "find . -type f -name '*.c' -exec grep -l 'password' {} +"
+     ],
+     "pred": "find . -type f -name '*.c' -exec grep -l 'password' {} +",
+     "ms": 21.63575400481932,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-142",
+     "intent": "give me files with metadata changed in the past 2 days under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -ctime -2"
+     ],
+     "pred": "find /srv/www -type f -ctime -2",
+     "ms": 22.967796998273116,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-143",
+     "intent": "list all files under any tests directory in /srv/www",
+     "references": [
+      "find /srv/www -type f -path '*/tests/*'"
+     ],
+     "pred": "find /srv/www -type f",
+     "ms": 22.272922004049178,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-144",
+     "intent": "Which are the files more than 100 megabytes under /home",
+     "references": [
+      "find /home -type f -size +100M"
+     ],
+     "pred": "find /home -type f -size +100M",
+     "ms": 22.451273005572148,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-145",
+     "intent": "locate files under any logs directory inside /var/log",
+     "references": [
+      "find /var/log -type f -path '*/logs/*'"
+     ],
+     "pred": "find /var/log -type f -name '*.log'",
+     "ms": 22.015932001522742,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-146",
+     "intent": "which are the shell scripts in /usr/bin excluding dist",
+     "references": [
+      "find /usr/bin -name dist -prune -o -type f -name '*.sh' -print"
+     ],
+     "pred": "find /usr/bin -name dist -prune -o -type f -name '*.sh' -print",
+     "ms": 22.055830995668657,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-147",
+     "intent": "number of .conf files",
+     "references": [
+      "find . -type f -name '*.conf' | wc -l"
+     ],
+     "pred": "find . -type f -name '*.conf' | wc -l",
+     "ms": 21.153731999220327,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-148",
+     "intent": "show ISO images inside /var/log excluding .git",
+     "references": [
+      "find /var/log -name .git -prune -o -type f -name '*.iso' -print"
+     ],
+     "pred": "find /var/log -name .git -prune -o -type f -name '*.iso' -print",
+     "ms": 21.866577000764664,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-149",
+     "intent": "delete all backup files under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -name '*.bak' -delete"
+     ],
+     "pred": "find /srv/www -type f -name '*.bak' -delete",
+     "ms": 22.52351499919314,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-150",
+     "intent": "list .html pages across the entire filesystem",
+     "references": [
+      "find / -type f -name '*.html'"
+     ],
+     "pred": "find / -type f -name '*.html'",
+     "ms": 22.392017002857756,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-151",
+     "intent": "show empty folders under /usr/bin",
+     "references": [
+      "find /usr/bin -type d -empty"
+     ],
+     "pred": "find /usr/bin -type d -empty",
+     "ms": 21.272259997203946,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-152",
+     "intent": "list with sizes files larger than 1GB under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -size +1G -exec ls -lh {} +"
+     ],
+     "pred": "find /srv/www -type f -size +1G -exec ls -lh {} +",
+     "ms": 22.395662002963945,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-153",
+     "intent": "show files whose name contains report regardless of case in /var/log",
+     "references": [
+      "find /var/log -iname '*report*'"
+     ],
+     "pred": "find /var/log -iname '*report*'",
+     "ms": 22.316590999253094,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-154",
+     "intent": "show files larger than 50KB in /srv/www",
+     "references": [
+      "find /srv/www -type f -size +50k"
+     ],
+     "pred": "find /srv/www -type f -size +50k",
+     "ms": 21.532412996748462,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-155",
+     "intent": "give me files whose path doesn't include .cache",
+     "references": [
+      "find . -type f -not -path '*/.cache/*'"
+     ],
+     "pred": "find . -type f",
+     "ms": 22.09390800271649,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-156",
+     "intent": "find all files bigger than 1 gigabyte in ~",
+     "references": [
+      "find ~ -type f -size +1G"
+     ],
+     "pred": "find ~ -type f -size +1G",
+     "ms": 21.63459000439616,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-157",
+     "intent": "copy all text files in home to ~/copies",
+     "references": [
+      "find ~ -type f -name '*.txt' -exec cp {} ~/copies \\;"
+     ],
+     "pred": "find ~ -type f -name '*.txt' -exec cp {} ~/copies \\;",
+     "ms": 21.726076993218157,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-158",
+     "intent": "look for files older than main.c in the temp directory",
+     "references": [
+      "find /tmp -type f ! -newer main.c"
+     ],
+     "pred": "find /tmp -type f",
+     "ms": 22.159755004395265,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-159",
+     "intent": "Show me a file named needle on the whole system",
+     "references": [
+      "find / -name 'needle'"
+     ],
+     "pred": "find / -name 'needle'",
+     "ms": 21.867356001166627,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-160",
+     "intent": "show me .pdf files changed within 7 days under src",
+     "references": [
+      "find src -type f -name '*.pdf' -mtime -7"
+     ],
+     "pred": "find src -type f -name '*.pdf' -mtime -7",
+     "ms": 22.117270003946032,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-161",
+     "intent": "list all the 20 largest files in /opt",
+     "references": [
+      "find /opt -type f -printf '%s %p\\n' | sort -rn | head -n 20"
+     ],
+     "pred": "find /opt -type f -printf '%s %p\\n' | sort -rn | head -n 20",
+     "ms": 21.475927998835687,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-162",
+     "intent": "search for files larger than 500MB in /tmp",
+     "references": [
+      "find /tmp -type f -size +500M"
+     ],
+     "pred": "find /tmp -type f -size +500M",
+     "ms": 21.726653001678642,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-163",
+     "intent": "locate .html pages in the temp directory not in subdirectories",
+     "references": [
+      "find /tmp -maxdepth 1 -type f -name '*.html'"
+     ],
+     "pred": "find /tmp -maxdepth 1 -type f -name '*.html'",
+     "ms": 22.160079999594018,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-164",
+     "intent": "Get files in /usr/bin whose path doesn't include build",
+     "references": [
+      "find /usr/bin -type f -not -path '*/build/*'"
+     ],
+     "pred": "find /usr/bin -name build -prune -o -type f -print",
+     "ms": 21.94844399491558,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-165",
+     "intent": "list all jpg, jpeg or png images using a regex in this folder",
+     "references": [
+      "find . -type f -regextype posix-extended -iregex '.*\\.(jpe?g|png)'"
+     ],
+     "pred": "find . -type f \\( -name '*.jpg' -o -name '*.png' \\)",
+     "ms": 22.353205000399612,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-166",
+     "intent": "Find csv files contain error",
+     "references": [
+      "find . -type f -name '*.csv' -exec grep -l 'error' {} +"
+     ],
+     "pred": "find . -type f -name '*.csv' -exec grep -l 'error' {} +",
+     "ms": 21.412347996374592,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-167",
+     "intent": "Look for broken symlinks under /var/log",
+     "references": [
+      "find /var/log -xtype l"
+     ],
+     "pred": "find /var/log -type f",
+     "ms": 21.930369999608956,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-168",
+     "intent": "get JPG images in all home directories no deeper than 3 levels",
+     "references": [
+      "find /home -maxdepth 3 -type f -name '*.jpg'"
+     ],
+     "pred": "find /home -maxdepth 3 -type f -name '*.jpg'",
+     "ms": 22.395212996343616,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-169",
+     "intent": "list all files older than last_backup in /usr/bin",
+     "references": [
+      "find /usr/bin -type f ! -newer last_backup"
+     ],
+     "pred": "find /usr/bin -type f",
+     "ms": 21.844214999873657,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-170",
+     "intent": "give me files with exactly 600 permissions under /usr/bin?",
+     "references": [
+      "find /usr/bin -type f -perm 600"
+     ],
+     "pred": "find /usr/bin -type f -perm 600",
+     "ms": 23.38161299849162,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-171",
+     "intent": "show all character devices across the entire filesystem",
+     "references": [
+      "find / -type c"
+     ],
+     "pred": "find / -type c",
+     "ms": 22.280033997958526,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-172",
+     "intent": "list all compressed .gz files under the current dir?",
+     "references": [
+      "find . -type f -name '*.gz'"
+     ],
+     "pred": "find . -type f -name '*.gz'",
+     "ms": 22.059365001041442,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-173",
+     "intent": "List .md files in my home directory following symlinks",
+     "references": [
+      "find -L ~ -type f -name '*.md'"
+     ],
+     "pred": "find -L ~ -type f -name '*.md'",
+     "ms": 22.06946499791229,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-174",
+     "intent": "list all files and folders changed within the last 24 hours on the whole system",
+     "references": [
+      "find / -mtime -1"
+     ],
+     "pred": "find / -mtime -1",
+     "ms": 22.72449700103607,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-175",
+     "intent": "show bob's files under /opt",
+     "references": [
+      "find /opt -user bob"
+     ],
+     "pred": "find /opt",
+     "ms": 21.25724300276488,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-176",
+     "intent": "get www-data's files in /home",
+     "references": [
+      "find /home -user www-data"
+     ],
+     "pred": "find /home",
+     "ms": 21.325392997823656,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-177",
+     "intent": "give me all .gz and .iso files under /tmp",
+     "references": [
+      "find /tmp -type f \\( -name '*.gz' -o -name '*.iso' \\)"
+     ],
+     "pred": "find /tmp -type f \\( -name '*.gz' -o -name '*.iso' \\)",
+     "ms": 21.59515999665018,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-178",
+     "intent": "which HTML files under /var/log contain error",
+     "references": [
+      "find /var/log -type f -name '*.html' -exec grep -l 'error' {} +"
+     ],
+     "pred": "find /var/log -type f -name '*.html' -exec grep -l 'error' {} +",
+     "ms": 22.197428996150848,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-179",
+     "intent": "look for .json files here null-separated for xargs",
+     "references": [
+      "find . -type f -name '*.json' -print0"
+     ],
+     "pred": "find . -type f -name '*.json' -print0",
+     "ms": 21.983680002449546,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-180",
+     "intent": "list all case-insensitive search for names containing test inside src/",
+     "references": [
+      "find src -iname '*test*'"
+     ],
+     "pred": "find src -iname '*test*'",
+     "ms": 22.857317999296356,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-181",
+     "intent": "list files whose status changed in the last 15 minutes in /tmp",
+     "references": [
+      "find /tmp -type f -cmin -15"
+     ],
+     "pred": "find /tmp -type f -cmin -15",
+     "ms": 22.399276997020934,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-182",
+     "intent": "find all files modified in the last hour in the src directory",
+     "references": [
+      "find src -type f -mmin -60"
+     ],
+     "pred": "find src -type f -mmin -60",
+     "ms": 22.246697000809945,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-183",
+     "intent": "show me files smaller than 10KB on the whole system",
+     "references": [
+      "find / -type f -size -10k"
+     ],
+     "pred": "find / -type f -size -10k",
+     "ms": 22.383085000910796,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-184",
+     "intent": "show files with no valid group under /opt",
+     "references": [
+      "find /opt -nogroup"
+     ],
+     "pred": "find /opt",
+     "ms": 23.00541099975817,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-185",
+     "intent": "show files bigger than 1 gigabyte in the temp directory",
+     "references": [
+      "find /tmp -type f -size +1G"
+     ],
+     "pred": "find /tmp -type f -size +1G",
+     "ms": 22.135932005767245,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-186",
+     "intent": "which are the files between 1MB and 10MB in home",
+     "references": [
+      "find ~ -type f -size +1M -size -10M"
+     ],
+     "pred": "find ~ -type f -size +1M -size -10M",
+     "ms": 21.99593400291633,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-187",
+     "intent": "list all files not owned by bob in the current directory",
+     "references": [
+      "find . -type f ! -user bob"
+     ],
+     "pred": "find . -type f ! -user bob",
+     "ms": 22.169864001625683,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-188",
+     "intent": "find files over 10 megs under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -size +10M"
+     ],
+     "pred": "find /srv/www -type f -size +10M",
+     "ms": 22.29450199956773,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-189",
+     "intent": "Run file on every file under the web root /srv/www securely from each file's directory",
+     "references": [
+      "find /srv/www -type f -execdir file {} +"
+     ],
+     "pred": "find /srv/www -type f -execdir file {} +",
+     "ms": 23.020354004984256,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-190",
+     "intent": "find all files starting with draft in the temp directory?",
+     "references": [
+      "find /tmp -type f -name 'draft*'"
+     ],
+     "pred": "find /tmp -type f -name 'draft*'",
+     "ms": 22.125340001366567,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-191",
+     "intent": "find files whose status changed in the last 15 minutes under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -cmin -15"
+     ],
+     "pred": "find /usr/bin -type f -cmin -15",
+     "ms": 22.43509399704635,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-192",
+     "intent": "find just one hosts in /srv/www",
+     "references": [
+      "find /srv/www -name 'hosts' -print -quit"
+     ],
+     "pred": "find /srv/www -name 'hosts' -print -quit",
+     "ms": 21.224581003480125,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-193",
+     "intent": "find files changed in the past 10 min under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -mmin -10"
+     ],
+     "pred": "find /usr/bin -type f -mmin -10",
+     "ms": 21.973558999889065,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-194",
+     "intent": "list all .log files modified today everywhere",
+     "references": [
+      "find / -type f -name '*.log' -mtime 0"
+     ],
+     "pred": "find / -type f -name '*.log' -mtime 0",
+     "ms": 21.749494997493457,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-195",
+     "intent": "compress log files older than a week in /var/log",
+     "references": [
+      "find /var/log -type f -name '*.log' -mtime +7 -exec gzip {} \\;"
+     ],
+     "pred": "find /var/log -type f -name '*.log' -mtime +7 -exec gzip {} \\;",
+     "ms": 22.089491001679562,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-196",
+     "intent": "find .js files in ~ contain TODO",
+     "references": [
+      "find ~ -type f -name '*.js' -exec grep -l 'TODO' {} +"
+     ],
+     "pred": "find ~ -type f -name '*.js' -exec grep -l 'TODO' {} +",
+     "ms": 21.368207002524287,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-197",
+     "intent": "find files over 2 gigabytes inside src/",
+     "references": [
+      "find src -type f -size +2G"
+     ],
+     "pred": "find src -type f -size +2G",
+     "ms": 21.50535100372508,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-198",
+     "intent": "get files that are setuid in /etc",
+     "references": [
+      "find /etc -type f -perm -4000"
+     ],
+     "pred": "find /etc -type f -perm -4000",
+     "ms": 21.431402004964184,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-199",
+     "intent": "purge .iso files not accessed in 90 days under /tmp",
+     "references": [
+      "find /tmp -type f -name '*.iso' -atime +90 -delete"
+     ],
+     "pred": "find /tmp -type f -name '*.iso' -atime +90 -delete",
+     "ms": 22.376833003363572,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-200",
+     "intent": "find .bak files larger than 10MB under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -name '*.bak' -size +10M"
+     ],
+     "pred": "find /srv/www -type f -name '*.bak' -size +10M",
+     "ms": 22.738289000699297,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-201",
+     "intent": "show files named like IMG_1234.jpg across the entire filesystem",
+     "references": [
+      "find / -type f -regextype posix-extended -regex '.*/IMG_[0-9]{4}\\.jpg'"
+     ],
+     "pred": "find /",
+     "ms": 22.39375600038329,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-202",
+     "intent": "which are the files not executable by anyone in the temp directory",
+     "references": [
+      "find /tmp -type f ! -perm /111"
+     ],
+     "pred": "find /tmp -type f ! -perm /111",
+     "ms": 23.00803099933546,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-203",
+     "intent": "show jpg files under /var/log following symlinks",
+     "references": [
+      "find -L /var/log -type f -name '*.jpg'"
+     ],
+     "pred": "find -L /var/log -type f -name '*.jpg'",
+     "ms": 22.092062994488515,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-204",
+     "intent": "which are the .c files in /usr/bin following symlinks",
+     "references": [
+      "find -L /usr/bin -type f -name '*.c'"
+     ],
+     "pred": "find -L /usr/bin -type f -name '*.c'",
+     "ms": 21.999990996846464,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-205",
+     "intent": "remove empty directories in the config directory /etc",
+     "references": [
+      "find /etc -type d -empty -delete"
+     ],
+     "pred": "find /etc -type d -empty -delete",
+     "ms": 21.809040001244284,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-206",
+     "intent": "show me file sizes in bytes with paths in /tmp",
+     "references": [
+      "find /tmp -type f -printf '%s %p\\n'"
+     ],
+     "pred": "find /tmp -type f -printf '%s %p\\n'",
+     "ms": 21.81256900075823,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-207",
+     "intent": "give me .yaml files under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.yaml'"
+     ],
+     "pred": "find /usr/bin -type f -name '*.yaml'",
+     "ms": 21.301087996107526,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-208",
+     "intent": "show me www-data's files in /home",
+     "references": [
+      "find /home -user www-data"
+     ],
+     "pred": "find /home",
+     "ms": 21.429646003525704,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-209",
+     "intent": "find all all files in /etc",
+     "references": [
+      "find /etc -type f"
+     ],
+     "pred": "find /etc -type f",
+     "ms": 21.110324996698182,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-210",
+     "intent": "give me files opened within 24 hours under src",
+     "references": [
+      "find src -type f -atime -1"
+     ],
+     "pred": "find src -type f -atime -1",
+     "ms": 21.767725003883243,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-211",
+     "intent": "Show me files and folders modified in the last 10 minutes in /srv/www",
+     "references": [
+      "find /srv/www -mmin -10"
+     ],
+     "pred": "find /srv/www -mmin -10",
+     "ms": 22.486249996291008,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-212",
+     "intent": "find all .json files over 100M in /var/log",
+     "references": [
+      "find /var/log -type f -name '*.json' -size +100M"
+     ],
+     "pred": "find /var/log -type f -name '*.json' -size +100M",
+     "ms": 22.14105400344124,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-213",
+     "intent": "find all all .iso and .json files under /tmp",
+     "references": [
+      "find /tmp -type f \\( -name '*.iso' -o -name '*.json' \\)"
+     ],
+     "pred": "find /tmp -type f \\( -name '*.iso' -o -name '*.json' \\)",
+     "ms": 21.974723000312224,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-214",
+     "intent": "show .txt files bigger than 2GB in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.txt' -size +2G"
+     ],
+     "pred": "find /usr/bin -type f -name '*.txt' -size +2G",
+     "ms": 22.866731997055467,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-215",
+     "intent": "list all the file nginx.conf in /opt",
+     "references": [
+      "find /opt -name 'nginx.conf'"
+     ],
+     "pred": "find /opt -name 'nginx.conf'",
+     "ms": 21.57373099908,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-216",
+     "intent": "search for files with more than one hard link in the src directory",
+     "references": [
+      "find src -type f -links +1"
+     ],
+     "pred": "find src -type f",
+     "ms": 24.126677002641372,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-217",
+     "intent": "locate all files in /opt excluding __pycache__ and .cache",
+     "references": [
+      "find /opt \\( -name __pycache__ -o -name .cache \\) -prune -o -type f -print"
+     ],
+     "pred": "find /opt \\( -name __pycache__ -o -name .cache \\) -prune -o -type f -print",
+     "ms": 23.26352100499207,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-218",
+     "intent": "delete all *.pyc files in all home directories safely handling spaces in names",
+     "references": [
+      "find /home -name '*.pyc' -type f -print0 | xargs -0 rm -f"
+     ],
+     "pred": "find /home -type f -name '*.pyc' -print0 | xargs -0 rm -f",
+     "ms": 22.643584001343697,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-219",
+     "intent": "how many PDFs under the current dir?",
+     "references": [
+      "find . -type f -name '*.pdf' | wc -l"
+     ],
+     "pred": "find . -type f -name '*.pdf' | wc -l",
+     "ms": 21.52033700258471,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-220",
+     "intent": "List backup files modified in the last 10 minutes in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.bak' -mmin -10"
+     ],
+     "pred": "find /usr/bin -type f -name '*.bak' -mmin -10",
+     "ms": 22.62477199838031,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-221",
+     "intent": "list JSON files in the temp directory contain TODO",
+     "references": [
+      "find /tmp -type f -name '*.json' -exec grep -l 'TODO' {} +"
+     ],
+     "pred": "find /tmp -type f -name '*.json' -exec grep -l 'TODO' {} +",
+     "ms": 21.886973998334724,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-222",
+     "intent": "list .gz files under /home?",
+     "references": [
+      "find /home -type f -name '*.gz'"
+     ],
+     "pred": "find /home -type f -name '*.gz'",
+     "ms": 21.16436399956001,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-223",
+     "intent": "count ISO images across the entire filesystem",
+     "references": [
+      "find / -type f -name '*.iso' | wc -l"
+     ],
+     "pred": "find / -type f -name '*.iso' | wc -l",
+     "ms": 22.013180001522414,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-224",
+     "intent": "list all .c and .md files inside src/",
+     "references": [
+      "find src -type f \\( -name '*.c' -o -name '*.md' \\)"
+     ],
+     "pred": "find src -type f \\( -name '*.c' -o -name '*.md' \\)",
+     "ms": 21.568848002061713,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-225",
+     "intent": "find JPG images older than a year under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.jpg' -mtime +365"
+     ],
+     "pred": "find /usr/bin -type f -name '*.jpg' -mtime +365",
+     "ms": 23.71854399825679,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-226",
+     "intent": "Give me .sh files in /opt ignoring the __pycache__ directory",
+     "references": [
+      "find /opt -name __pycache__ -prune -o -type f -name '*.sh' -print"
+     ],
+     "pred": "find /opt -name __pycache__ -prune -o -type f -name '*.sh' -print",
+     "ms": 24.31469400471542,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-227",
+     "intent": "which are the JSON files in the config directory /etc excluding .git",
+     "references": [
+      "find /etc -name .git -prune -o -type f -name '*.json' -print"
+     ],
+     "pred": "find /etc -name .git -prune -o -type f -name '*.json' -print",
+     "ms": 24.663099000463262,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-228",
+     "intent": "find files that are not .js files under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f ! -name '*.js'"
+     ],
+     "pred": "find /srv/www -type f ! -name '*.js'",
+     "ms": 23.861527995904908,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-229",
+     "intent": "Look for files belonging to user bob in /tmp",
+     "references": [
+      "find /tmp -user bob"
+     ],
+     "pred": "find /tmp -user bob",
+     "ms": 23.79387299879454,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-230",
+     "intent": "list all .bak files under /tmp no deeper than 3 levels",
+     "references": [
+      "find /tmp -maxdepth 3 -type f -name '*.bak'"
+     ],
+     "pred": "find /tmp -maxdepth 3 -type f -name '*.bak'",
+     "ms": 23.525328004325274,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-231",
+     "intent": "look for files not accessed in 90 days in all home directories?",
+     "references": [
+      "find /home -type f -atime +90"
+     ],
+     "pred": "find /home -type f -atime +90",
+     "ms": 23.042877000989392,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-232",
+     "intent": "find all files under any migrations directory in the src directory",
+     "references": [
+      "find src -type f -path '*/migrations/*'"
+     ],
+     "pred": "find src -type f",
+     "ms": 22.431441000662744,
+     "ok": false,
+     "in_schema": false
+    }
+   ]
+  },
+  "cold": [
+   1716.5815529951942,
+   1721.9827369990526,
+   1737.4845750018721
+  ],
+  "size": 5266180
+ },
+ "Qwen 0.5B Q4": {
+  "sets": {
+   "val (templated)": [
+    {
+     "id": "val-0",
+     "intent": "locate git repositories in /var/log",
+     "references": [
+      "find /var/log -type d -name .git -prune | xargs -n1 dirname"
+     ],
+     "raw": "locate -r /var/log/git",
+     "pred": null,
+     "ms": 260.46594999934314,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-1",
+     "intent": "Search for files over 1g across the entire filesystem",
+     "references": [
+      "find / -type f -size +1G"
+     ],
+     "raw": "find / -type f -size +1G",
+     "pred": "find / -type f -size +1G",
+     "ms": 359.9391849929816,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-2",
+     "intent": "find C source files under /usr/bin contain api_key",
+     "references": [
+      "find /usr/bin -type f -name '*.c' -exec grep -l 'api_key' {} +"
+     ],
+     "raw": "find /usr/bin -type f -name \"*.c\" -exec grep -oP \"(?<=api_key=)[^=]+(?=;)\" {} \\;",
+     "pred": "find /usr/bin -type f -name \"*.c\" -exec grep -oP \"(?<=api_key=)[^=]+(?=;)\" {} \\;",
+     "ms": 1013.6798839957919,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-3",
+     "intent": "which are the C source files from root",
+     "references": [
+      "find / -type f -name '*.c'"
+     ],
+     "raw": "find / -type f -name \"*.c\"",
+     "pred": "find / -type f -name \"*.c\"",
+     "ms": 346.1735739983851,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-4",
+     "intent": "locate files readable and writable by owner and group and readable by others in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -perm -664"
+     ],
+     "raw": "locate /usr/bin -r -u owner -g group -r -r -u others",
+     "pred": null,
+     "ms": 634.9397979938658,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-5",
+     "intent": "find just one README.md in cwd",
+     "references": [
+      "find . -name 'README.md' -print -quit"
+     ],
+     "raw": "find . -type f -name README.md",
+     "pred": "find . -type f -name README.md",
+     "ms": 312.0908700002474,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-6",
+     "intent": "find all .md files in /home",
+     "references": [
+      "find /home -type f -name '*.md'"
+     ],
+     "raw": "find /home -type f -name \"*.md\"",
+     "pred": "find /home -type f -name \"*.md\"",
+     "ms": 368.7898369971663,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-7",
+     "intent": "locate python scripts modified in the last 10 minutes in /var/log",
+     "references": [
+      "find /var/log -type f -name '*.py' -mmin -10"
+     ],
+     "raw": "locate /var/log/python -type f -mtime +10 -exec rm {} \\;",
+     "pred": null,
+     "ms": 618.4876730039832,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-8",
+     "intent": "number of python scripts under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.py' | wc -l"
+     ],
+     "raw": "find /usr/bin -type f -name '*.py' | wc -l",
+     "pred": "find /usr/bin -type f -name '*.py' | wc -l",
+     "ms": 510.365374997491,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-9",
+     "intent": "Get .js files in /srv/www but skip __pycache__",
+     "references": [
+      "find /srv/www -name __pycache__ -prune -o -type f -name '*.js' -print"
+     ],
+     "raw": "find /srv/www -type f -name '*.js' -not -name '__pycache__'",
+     "pred": "find /srv/www -type f -name '*.js' -not -name '__pycache__'",
+     "ms": 691.9968679940212,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-10",
+     "intent": "show me the 5 most recently modified files under /home",
+     "references": [
+      "find /home -type f -printf '%T@ %p\\n' | sort -rn | head -n 5"
+     ],
+     "raw": "find /home -type f -mtime +5 -exec ls -l {} \\; | head -n 5",
+     "pred": "find /home -type f -mtime +5 -exec ls -l {} \\; | head -n 5",
+     "ms": 757.310849003261,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-11",
+     "intent": "total size of all .yaml files in /var/log",
+     "references": [
+      "find /var/log -type f -name '*.yaml' -print0 | du -ch --files0-from=- | tail -n 1"
+     ],
+     "raw": "du -sh /var/log/*.yaml",
+     "pred": null,
+     "ms": 312.14654599898495,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-12",
+     "intent": "copy all temp files under /tmp to ~/copies",
+     "references": [
+      "find /tmp -type f -name '*.tmp' -exec cp {} ~/copies \\;"
+     ],
+     "raw": "find /tmp -type f -name \"*.tmp\" -exec cp {} ~/copies/ \\;",
+     "pred": "find /tmp -type f -name \"*.tmp\" -exec cp {} ~/copies/ \\;",
+     "ms": 637.6995609971345,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-13",
+     "intent": "find all JSON files changed in the past 30 minutes across the entire filesystem",
+     "references": [
+      "find / -type f -name '*.json' -mmin -30"
+     ],
+     "raw": "find / -type f -name \"*.json\" -mtime -30 -exec rm {} \\;",
+     "pred": "find / -type f -name \"*.json\" -mtime -30 -exec rm {} \\;",
+     "ms": 682.0440660012537,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-14",
+     "intent": "Find all files between 10mb and 100mb under /tmp",
+     "references": [
+      "find /tmp -type f -size +10M -size -100M"
+     ],
+     "raw": "find /tmp -type f -size +10M -size -100M",
+     "pred": "find /tmp -type f -size +10M -size -100M",
+     "ms": 624.5915980034624,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-15",
+     "intent": "list all immediate subdirectories in home",
+     "references": [
+      "find ~ -mindepth 1 -maxdepth 1 -type d"
+     ],
+     "raw": "find ~ -type d -maxdepth 1",
+     "pred": "find ~ -type d -maxdepth 1",
+     "ms": 342.6277380058309,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-16",
+     "intent": "locate all soft links in /home",
+     "references": [
+      "find /home -type l"
+     ],
+     "raw": "locate /home -type l",
+     "pred": null,
+     "ms": 232.7433890022803,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-17",
+     "intent": "search for files more than 100 megabytes in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -size +100M"
+     ],
+     "raw": "find /usr/bin -type f -size +100M",
+     "pred": "find /usr/bin -type f -size +100M",
+     "ms": 484.72459000186063,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-18",
+     "intent": "show me temp files edited this week in /tmp",
+     "references": [
+      "find /tmp -type f -name '*.tmp' -mtime -7"
+     ],
+     "raw": "find /tmp -type f -name \"*.tmp\" -mtime +7",
+     "pred": "find /tmp -type f -name \"*.tmp\" -mtime +7",
+     "ms": 489.14279299788177,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-19",
+     "intent": "which are the PNG images in home no deeper than 3 levels",
+     "references": [
+      "find ~ -maxdepth 3 -type f -name '*.png'"
+     ],
+     "raw": "find /home -type f -name \"*.png\" -maxdepth 3",
+     "pred": "find /home -type f -name \"*.png\" -maxdepth 3",
+     "ms": 528.0434259984759,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-20",
+     "intent": "give me .bak files larger than 500MB in this folder",
+     "references": [
+      "find . -type f -name '*.bak' -size +500M"
+     ],
+     "raw": "find /path/to/folder -type f -name \"*.bak\" -size +500M -exec rm {} \\;",
+     "pred": "find /path/to/folder -type f -name \"*.bak\" -size +500M -exec rm {} \\;",
+     "ms": 837.7253389990074,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-21",
+     "intent": "move all markdown files in /opt to ~/archive",
+     "references": [
+      "find /opt -type f -name '*.md' -exec mv -t ~/archive {} +"
+     ],
+     "raw": "find /opt -type f -name \"*.md\" -exec mv {} ~/archive/ \\;",
+     "pred": "find /opt -type f -name \"*.md\" -exec mv {} ~/archive/ \\;",
+     "ms": 627.0472659962252,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-22",
+     "intent": "clean up all .txt files under the current dir",
+     "references": [
+      "find . -type f -name '*.txt' -delete"
+     ],
+     "raw": "find . -type f -name \"*.txt\" -exec rm {} \\;",
+     "pred": "find . -type f -name \"*.txt\" -exec rm {} \\;",
+     "ms": 511.50318100553704,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-23",
+     "intent": "delete empty directories in /etc",
+     "references": [
+      "find /etc -type d -empty -delete"
+     ],
+     "raw": "find /etc -type d -empty -delete",
+     "pred": "find /etc -type d -empty -delete",
+     "ms": 357.0307709960616,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-24",
+     "intent": "Save a list of files over 100mb in /opt to files.txt",
+     "references": [
+      "find /opt -type f -size +100M -fprint files.txt"
+     ],
+     "raw": "find /opt -type f -size +100M -exec cp {} \\; > files.txt",
+     "pred": "find /opt -type f -size +100M -exec cp {} \\; > files.txt",
+     "ms": 1057.0356179960072,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-25",
+     "intent": "locate anything named like *cache* in /usr/bin",
+     "references": [
+      "find /usr/bin -name '*cache*'"
+     ],
+     "raw": "locate *cache* in /usr/bin",
+     "pred": null,
+     "ms": 301.4489839988528,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-26",
+     "intent": "show me files under any migrations directory under /home",
+     "references": [
+      "find /home -type f -path '*/migrations/*'"
+     ],
+     "raw": "find /home -type f -name 'migrations/*'",
+     "pred": "find /home -type f -name 'migrations/*'",
+     "ms": 444.03969600534765,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-27",
+     "intent": "delete .json files not accessed in 90 days in the config directory /etc",
+     "references": [
+      "find /etc -type f -name '*.json' -atime +90 -delete"
+     ],
+     "raw": "find /etc/config -type f -name \"*.json\" -mtime +90 -exec rm {} \\;",
+     "pred": "find /etc/config -type f -name \"*.json\" -mtime +90 -exec rm {} \\;",
+     "ms": 747.8892409999389,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-28",
+     "intent": "which are the just the file names without directories in /tmp",
+     "references": [
+      "find /tmp -type f -printf '%f\\n'"
+     ],
+     "raw": "find /tmp -type f | cut -d'/' -f1",
+     "pred": "find /tmp -type f | cut -d'/' -f1",
+     "ms": 514.1724319983041,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-29",
+     "intent": "find all regular files in /var/log",
+     "references": [
+      "find /var/log -type f"
+     ],
+     "raw": "find /var/log -type f",
+     "pred": "find /var/log -type f",
+     "ms": 266.54227299877675,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-30",
+     "intent": "Locate files less than 10 kilobytes in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -size -10k"
+     ],
+     "raw": "find /usr/bin -type f -size 10k -exec rm {} \\;",
+     "pred": "find /usr/bin -type f -size 10k -exec rm {} \\;",
+     "ms": 619.487907999428,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-31",
+     "intent": "which are the files with their octal permissions and owner in the config directory /etc",
+     "references": [
+      "find /etc -type f -printf '%#m %u %p\\n'"
+     ],
+     "raw": "find /etc -type f -exec stat -c \"%u:%g:%p\" {} \\;",
+     "pred": "find /etc -type f -exec stat -c \"%u:%g:%p\" {} \\;",
+     "ms": 708.6700029976782,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-32",
+     "intent": "look for backup files not modified in 30 days under /etc",
+     "references": [
+      "find /etc -type f -name '*.bak' -mtime +30"
+     ],
+     "raw": "find /etc -type f -name \"*.bak\" -mtime +30 -exec rm {} \\;",
+     "pred": "find /etc -type f -name \"*.bak\" -mtime +30 -exec rm {} \\;",
+     "ms": 727.4802870015264,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-33",
+     "intent": "give me the 5 most recently modified files inside /var/log",
+     "references": [
+      "find /var/log -type f -printf '%T@ %p\\n' | sort -rn | head -n 5"
+     ],
+     "raw": "find /var/log -type f -mtime +5 -exec ls -l {} \\; | sort -n | head -5",
+     "pred": "find /var/log -type f -mtime +5 -exec ls -l {} \\; | sort -n | head -5",
+     "ms": 902.4223369997344,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-34",
+     "intent": "List all .txt files not accessed in 90 days in the config directory /etc",
+     "references": [
+      "find /etc -type f -name '*.txt' -atime +90"
+     ],
+     "raw": "find /etc/config -type f -name \"*.txt\" -mtime +90 -exec rm {} \\;",
+     "pred": "find /etc/config -type f -name \"*.txt\" -mtime +90 -exec rm {} \\;",
+     "ms": 741.3321830026689,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-35",
+     "intent": "list all dangling symbolic links in /srv/www",
+     "references": [
+      "find /srv/www -xtype l"
+     ],
+     "raw": "find /srv/www -type l -exec ls -ld {} \\; | grep -v '^-l'",
+     "pred": "find /srv/www -type l -exec ls -ld {} \\; | grep -v '^-l'",
+     "ms": 701.6756590019213,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-36",
+     "intent": "number of markdown files in /srv/www",
+     "references": [
+      "find /srv/www -type f -name '*.md' | wc -l"
+     ],
+     "raw": "find /srv/www -type f -name \"*.md\" | wc -l",
+     "pred": "find /srv/www -type f -name \"*.md\" | wc -l",
+     "ms": 504.6458260039799,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-37",
+     "intent": "move all MP4 videos in the current directory to ~/archive",
+     "references": [
+      "find . -type f -name '*.mp4' -exec mv -t ~/archive {} +"
+     ],
+     "raw": "find . -type f -name \"*.mp4\" -exec mv {} ~/archive/ \\;",
+     "pred": "find . -type f -name \"*.mp4\" -exec mv {} ~/archive/ \\;",
+     "ms": 636.2180799987982,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-38",
+     "intent": "find files between 10MB and 100MB under /opt",
+     "references": [
+      "find /opt -type f -size +10M -size -100M"
+     ],
+     "raw": "find /opt -type f -size +10M -size -100M",
+     "pred": "find /opt -type f -size +10M -size -100M",
+     "ms": 626.0674610020942,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-39",
+     "intent": "find files between 100MB and 1GB in the temp directory",
+     "references": [
+      "find /tmp -type f -size +100M -size -1G"
+     ],
+     "raw": "find /tmp -type f -size +100M -size -1GB",
+     "pred": "find /tmp -type f -size +100M -size -1GB",
+     "ms": 568.4936000034213,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-40",
+     "intent": "list JSON files under src",
+     "references": [
+      "find src -type f -name '*.json'"
+     ],
+     "raw": "find src -type f -name \"*.json\"",
+     "pred": "find src -type f -name \"*.json\"",
+     "ms": 333.9335919954465,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-41",
+     "intent": "Find all markdown files under /etc excluding .git",
+     "references": [
+      "find /etc -name .git -prune -o -type f -name '*.md' -print"
+     ],
+     "raw": "find /etc -type f -name \"*.md\" -not -path \"*/.git\"",
+     "pred": "find /etc -type f -name \"*.md\" -not -path \"*/.git\"",
+     "ms": 624.2493870013277,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-42",
+     "intent": "find all files that are not .py files in the config directory /etc",
+     "references": [
+      "find /etc -type f ! -name '*.py'"
+     ],
+     "raw": "find /etc/config -type f -not -name \"*.py\"",
+     "pred": "find /etc/config -type f -not -name \"*.py\"",
+     "ms": 486.83114500454394,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-43",
+     "intent": "list all empty folders in the temp directory",
+     "references": [
+      "find /tmp -type d -empty"
+     ],
+     "raw": "find /tmp -type d -empty -delete",
+     "pred": "find /tmp -type d -empty -delete",
+     "ms": 347.0186039994587,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-44",
+     "intent": "list all .html pages under a megabyte in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.html' -size -1M"
+     ],
+     "raw": "find /usr/bin -type f -name \"*.html\" -size +102400000",
+     "pred": "find /usr/bin -type f -name \"*.html\" -size +102400000",
+     "ms": 727.1017250022851,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-45",
+     "intent": "Set permissions 600 on all files under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -exec chmod 600 {} +"
+     ],
+     "raw": "find /srv/www -type f -exec chmod 600 {} \\;",
+     "pred": "find /srv/www -type f -exec chmod 600 {} \\;",
+     "ms": 600.2190930012148,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-46",
+     "intent": "show me files that are not compressed .gz files under /opt?",
+     "references": [
+      "find /opt -type f ! -name '*.gz'"
+     ],
+     "raw": "find /opt -type f -name '*.gz' -not -type f -exec rm {} \\;",
+     "pred": "find /opt -type f -name '*.gz' -not -type f -exec rm {} \\;",
+     "ms": 705.9899419982685,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-47",
+     "intent": "list with sizes files larger than 50KB in /opt?",
+     "references": [
+      "find /opt -type f -size +50k -exec ls -lh {} +"
+     ],
+     "raw": "find /opt -type f -size +50k",
+     "pred": "find /opt -type f -size +50k",
+     "ms": 440.68300499930046,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-48",
+     "intent": "delete empty directories in home",
+     "references": [
+      "find ~ -type d -empty -delete"
+     ],
+     "raw": "find ~ -type d -empty -delete",
+     "pred": "find ~ -type d -empty -delete",
+     "ms": 304.70945699926233,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-49",
+     "intent": "show me just the file names without directories under /tmp",
+     "references": [
+      "find /tmp -type f -printf '%f\\n'"
+     ],
+     "raw": "find /tmp -type f -name '*.txt'",
+     "pred": "find /tmp -type f -name '*.txt'",
+     "ms": 411.89922299963655,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-50",
+     "intent": "Delete all core files from root safely handling spaces in names",
+     "references": [
+      "find / -name 'core' -type f -print0 | xargs -0 rm -f"
+     ],
+     "raw": "find /root -type f -name '*core*' -exec rm {} \\; -r",
+     "pred": "find /root -type f -name '*core*' -exec rm {} \\; -r",
+     "ms": 633.8983299938263,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-51",
+     "intent": "find all all FIFOs in /usr/bin",
+     "references": [
+      "find /usr/bin -type p"
+     ],
+     "raw": "find /usr/bin -type f -name '*.*' -exec rm {} \\;",
+     "pred": "find /usr/bin -type f -name '*.*' -exec rm {} \\;",
+     "ms": 658.1082020056783,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-52",
+     "intent": "search for files in group staff under the web root /srv/www",
+     "references": [
+      "find /srv/www -group staff"
+     ],
+     "raw": "find /srv/www -type f -group staff",
+     "pred": "find /srv/www -type f -group staff",
+     "ms": 373.8909449966741,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-53",
+     "intent": "give me files belonging to user root in /opt",
+     "references": [
+      "find /opt -user root"
+     ],
+     "raw": "find /opt -type f -user root",
+     "pred": "find /opt -type f -user root",
+     "ms": 330.62119399983203,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-54",
+     "intent": "Get files not owned by nobody in the temp directory",
+     "references": [
+      "find /tmp -type f ! -user nobody"
+     ],
+     "raw": "find /tmp -type f -not owner nobody -exec rm {} \\;",
+     "pred": "find /tmp -type f -not owner nobody -exec rm {} \\;",
+     "ms": 513.5069000025396,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-55",
+     "intent": "search for files older than last_backup under /home",
+     "references": [
+      "find /home -type f ! -newer last_backup"
+     ],
+     "raw": "find /home -type f -mtime +1 -exec rm {} \\;",
+     "pred": "find /home -type f -mtime +1 -exec rm {} \\;",
+     "ms": 530.3428240003996,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-56",
+     "intent": "show me files and folders accessed in the last day from root",
+     "references": [
+      "find / -atime -1"
+     ],
+     "raw": "find / -type f -mtime -1 -exec ls -l {} \\;",
+     "pred": "find / -type f -mtime -1 -exec ls -l {} \\;",
+     "ms": 558.5910779991536,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-57",
+     "intent": "find .txt files everywhere",
+     "references": [
+      "find / -type f -name '*.txt'"
+     ],
+     "raw": "find . -type f -name \"*.txt\"",
+     "pred": "find . -type f -name \"*.txt\"",
+     "ms": 334.5793879998382,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-58",
+     "intent": "find all .json files modified in the last hour under /etc",
+     "references": [
+      "find /etc -type f -name '*.json' -mmin -60"
+     ],
+     "raw": "find /etc -type f -name \"*.json\" -mtime -1 -exec rm {} \\;",
+     "pred": "find /etc -type f -name \"*.json\" -mtime -1 -exec rm {} \\;",
+     "ms": 666.3843579954118,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-59",
+     "intent": "locate files whose status changed in the last 15 minutes under /home",
+     "references": [
+      "find /home -type f -cmin -15"
+     ],
+     "raw": "locate -r /home -type f -mtime +15",
+     "pred": null,
+     "ms": 465.92709100514185,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-60",
+     "intent": "list files modified since midnight in this folder",
+     "references": [
+      "find . -daystart -type f -mtime 0"
+     ],
+     "raw": "find /path/to/folder -type f -mtime -1",
+     "pred": "find /path/to/folder -type f -mtime -1",
+     "ms": 426.7847399969469,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-61",
+     "intent": "Which are the files writable by both owner and group across the entire filesystem",
+     "references": [
+      "find / -type f -perm -u+w,g+w"
+     ],
+     "raw": "find / -type f -exec stat -c \"%U %G\" {} \\; | sort -u",
+     "pred": "find / -type f -exec stat -c \"%U %G\" {} \\; | sort -u",
+     "ms": 703.8652060000459,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-62",
+     "intent": "find all folders under /tmp",
+     "references": [
+      "find /tmp -type d"
+     ],
+     "raw": "find /tmp -type d",
+     "pred": "find /tmp -type d",
+     "ms": 233.1902239966439,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-63",
+     "intent": "Look for json files in this folder non-recursively",
+     "references": [
+      "find . -maxdepth 1 -type f -name '*.json'"
+     ],
+     "raw": "find /path/to/folder -type f -name \"*.json\" -not -exec rm {} \\;",
+     "pred": "find /path/to/folder -type f -name \"*.json\" -not -exec rm {} \\;",
+     "ms": 701.2041699999827,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-64",
+     "intent": "total size of all JavaScript files in /tmp",
+     "references": [
+      "find /tmp -type f -name '*.js' -print0 | du -ch --files0-from=- | tail -n 1"
+     ],
+     "raw": "du -sh /tmp/*.js",
+     "pred": null,
+     "ms": 273.8870639950619,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-65",
+     "intent": "delete empty directories in the src directory",
+     "references": [
+      "find src -type d -empty -delete"
+     ],
+     "raw": "find src -type d -empty -delete",
+     "pred": "find src -type d -empty -delete",
+     "ms": 319.2876549946959,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-66",
+     "intent": "locate all .html and .c files in /srv/www",
+     "references": [
+      "find /srv/www -type f \\( -name '*.html' -o -name '*.c' \\)"
+     ],
+     "raw": "locate -r /srv/www -type f -name \"*.html\" -o -name \"*.c\"",
+     "pred": null,
+     "ms": 697.9356860028929,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-67",
+     "intent": "search for files I can read in the temp directory",
+     "references": [
+      "find /tmp -type f -readable"
+     ],
+     "raw": "find /tmp -type f -read",
+     "pred": "find /tmp -type f -read",
+     "ms": 306.46768000588054,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-68",
+     "intent": "show me all .tmp and .html files under /usr/bin?",
+     "references": [
+      "find /usr/bin -type f \\( -name '*.tmp' -o -name '*.html' \\)"
+     ],
+     "raw": "find /usr/bin -type f -name '*.tmp' -o -name '*.html'",
+     "pred": "find /usr/bin -type f -name '*.tmp' -o -name '*.html'",
+     "ms": 633.8703210058156,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-69",
+     "intent": "list all hard links to data.bin on the whole system",
+     "references": [
+      "find / -samefile data.bin"
+     ],
+     "raw": "find / -type f -name data.bin -exec ls -l {} \\; | grep -v 'l'",
+     "pred": "find / -type f -name data.bin -exec ls -l {} \\; | grep -v 'l'",
+     "ms": 769.2265500008943,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-70",
+     "intent": "show me files not owned by nobody under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f ! -user nobody"
+     ],
+     "raw": "find /srv/www -type f -not -user nobody",
+     "pred": "find /srv/www -type f -not -user nobody",
+     "ms": 436.42523999733385,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-71",
+     "intent": "Give me files named like img_1234.jpg in /tmp",
+     "references": [
+      "find /tmp -type f -regextype posix-extended -regex '.*/IMG_[0-9]{4}\\.jpg'"
+     ],
+     "raw": "find /tmp -name 'img_1234.jpg'",
+     "pred": "find /tmp -name 'img_1234.jpg'",
+     "ms": 531.3142980012344,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-72",
+     "intent": "Locate files accessed in the last 5 minutes inside /var/log",
+     "references": [
+      "find /var/log -type f -amin -5"
+     ],
+     "raw": "find /var/log -type f -mtime -5 -exec ls -l {} \\;",
+     "pred": "find /var/log -type f -mtime -5 -exec ls -l {} \\;",
+     "ms": 635.5786800049827,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-73",
+     "intent": "remove empty files under my home folder",
+     "references": [
+      "find ~ -type f -empty -delete"
+     ],
+     "raw": "find /home -type f -empty -delete",
+     "pred": "find /home -type f -empty -delete",
+     "ms": 344.8004710007808,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-74",
+     "intent": "copy all YAML files in /var/log to ~/copies",
+     "references": [
+      "find /var/log -type f -name '*.yaml' -exec cp {} ~/copies \\;"
+     ],
+     "raw": "find /var/log -type f -name \"*.yaml\" -exec cp {} ~/copies/ \\;",
+     "pred": "find /var/log -type f -name \"*.yaml\" -exec cp {} ~/copies/ \\;",
+     "ms": 660.9714639998856,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-75",
+     "intent": "Search for .conf files under my home folder",
+     "references": [
+      "find ~ -type f -name '*.conf'"
+     ],
+     "raw": "find ~ -type f -name \"*.conf\"",
+     "pred": "find ~ -type f -name \"*.conf\"",
+     "ms": 371.22655500570545,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-76",
+     "intent": "look for files newer than last_backup in all home directories",
+     "references": [
+      "find /home -type f -newer last_backup"
+     ],
+     "raw": "find /home -type f -newer /home/last_backup -exec rm {} \\;",
+     "pred": "find /home -type f -newer /home/last_backup -exec rm {} \\;",
+     "ms": 645.8945039994433,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-77",
+     "intent": "show files, directories and symlinks under /opt",
+     "references": [
+      "find /opt -type f,d,l"
+     ],
+     "raw": "find /opt -type f -type d -type l",
+     "pred": "find /opt -type f -type d -type l",
+     "ms": 458.3853439980885,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-78",
+     "intent": "locate empty files in the temp directory",
+     "references": [
+      "find /tmp -type f -empty"
+     ],
+     "raw": "locate /tmp -type f -empty -delete",
+     "pred": null,
+     "ms": 367.6166799996281,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-79",
+     "intent": "show me .sh files opened within 24 hours here",
+     "references": [
+      "find . -type f -name '*.sh' -atime -1"
+     ],
+     "raw": "find / -type f -name \"*.sh\" -mtime +24 -exec ls -l {} \\;",
+     "pred": "find / -type f -name \"*.sh\" -mtime +24 -exec ls -l {} \\;",
+     "ms": 785.5737740028417,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-80",
+     "intent": "show me files that are not gzip archives in /var/log",
+     "references": [
+      "find /var/log -type f ! -name '*.gz'"
+     ],
+     "raw": "find /var/log -type f -name \"*.gz\" -not -type f -exec rm {} \\;",
+     "pred": "find /var/log -type f -name \"*.gz\" -not -type f -exec rm {} \\;",
+     "ms": 737.3750429978827,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-81",
+     "intent": "show files with mode exactly 644 in /srv/www",
+     "references": [
+      "find /srv/www -type f -perm 644"
+     ],
+     "raw": "find /srv/www -type f -perm 644",
+     "pred": "find /srv/www -type f -perm 644",
+     "ms": 497.670216995175,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-82",
+     "intent": "locate python scripts under the web root /srv/www following symlinks",
+     "references": [
+      "find -L /srv/www -type f -name '*.py'"
+     ],
+     "raw": "locate /srv/www/webroot/*.py",
+     "pred": null,
+     "ms": 354.858835999039,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-83",
+     "intent": "list MP4 videos in the temp directory but skip __pycache__",
+     "references": [
+      "find /tmp -name __pycache__ -prune -o -type f -name '*.mp4' -print"
+     ],
+     "raw": "find /tmp -type f -name \"*.mp4\" -not -name \"__pycache__\"",
+     "pred": "find /tmp -type f -name \"*.mp4\" -not -name \"__pycache__\"",
+     "ms": 710.2748940014862,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-84",
+     "intent": "get PDF documents under /home",
+     "references": [
+      "find /home -type f -name '*.pdf'"
+     ],
+     "raw": "find /home -type f -name '*.pdf'",
+     "pred": "find /home -type f -name '*.pdf'",
+     "ms": 396.42383599857567,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-85",
+     "intent": "how many .py files from root",
+     "references": [
+      "find / -type f -name '*.py' | wc -l"
+     ],
+     "raw": "find / -type f -name \"*.py\" | wc -l",
+     "pred": "find / -type f -name \"*.py\" | wc -l",
+     "ms": 481.1300660003326,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-86",
+     "intent": "list files starting with backup under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -name 'backup*'"
+     ],
+     "raw": "find /srv/www -type f -name 'backup*'",
+     "pred": "find /srv/www -type f -name 'backup*'",
+     "ms": 463.9577019988792,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-87",
+     "intent": "list all Python files inside /var/log ignoring the venv directory",
+     "references": [
+      "find /var/log -name venv -prune -o -type f -name '*.py' -print"
+     ],
+     "raw": "find /var/log -type f -name '*.py' -not -path '*/venv/*'",
+     "pred": "find /var/log -type f -name '*.py' -not -path '*/venv/*'",
+     "ms": 743.3049469982507,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-88",
+     "intent": "get needle under the web root /srv/www",
+     "references": [
+      "find /srv/www -name 'needle'"
+     ],
+     "raw": "find /srv/www -type f -name 'needle'",
+     "pred": "find /srv/www -type f -name 'needle'",
+     "ms": 431.5047659983975,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-89",
+     "intent": "locate all files in ~ excluding dist and vendor",
+     "references": [
+      "find ~ \\( -name dist -o -name vendor \\) -prune -o -type f -print"
+     ],
+     "raw": "locate ~ -r -o -I . -I /usr/share/man -I /usr/share/doc -I /usr/share/info -I /usr/share/man/man1 -I /usr/share/man/man2 -I /usr/share/man/man3 -I /usr/share/man/man4 -I /usr/share/man/man5 -I /usr/share/man/man6 -I /usr/share/man/man7 -I /usr/share/man/man8 -I /usr/share",
+     "pred": null,
+     "ms": 2851.4117610029643,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-90",
+     "intent": "look for anything named like *draft* under my home folder",
+     "references": [
+      "find ~ -name '*draft*'"
+     ],
+     "raw": "find ~ -name \"*draft*\"",
+     "pred": "find ~ -name \"*draft*\"",
+     "ms": 296.1752670016722,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-91",
+     "intent": "find files whose name contains log under /usr/bin",
+     "references": [
+      "find /usr/bin -name '*log*'"
+     ],
+     "raw": "find /usr/bin -name \"*log*\"",
+     "pred": "find /usr/bin -name \"*log*\"",
+     "ms": 328.4856519967434,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-92",
+     "intent": "find files owned by www-data bigger than 1 gigabyte in /opt",
+     "references": [
+      "find /opt -type f -user www-data -size +1G"
+     ],
+     "raw": "find /opt -type f -name '*.sh' -exec stat -c \"%s\" {} \\; | sort -nr | head -n 1000000",
+     "pred": "find /opt -type f -name '*.sh' -exec stat -c \"%s\" {} \\; | sort -nr | head -n 1000000",
+     "ms": 1121.0447659977945,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-93",
+     "intent": "give me files and folders changed in the past 10 min in /home",
+     "references": [
+      "find /home -mmin -10"
+     ],
+     "raw": "find /home -type f -mtime -10 -exec ls -l {} \\;",
+     "pred": "find /home -type f -mtime -10 -exec ls -l {} \\;",
+     "ms": 634.1198700029054,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-94",
+     "intent": "list files under any config directory in /home",
+     "references": [
+      "find /home -type f -path '*/config/*'"
+     ],
+     "raw": "find /home -type f -name '*.conf'",
+     "pred": "find /home -type f -name '*.conf'",
+     "ms": 374.8278580023907,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-95",
+     "intent": "search for empty files and directories in /srv/www",
+     "references": [
+      "find /srv/www -empty"
+     ],
+     "raw": "find /srv/www -type f -empty -delete",
+     "pred": "find /srv/www -type f -empty -delete",
+     "ms": 381.9597289984813,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-96",
+     "intent": "search for files that are not JPG images in /tmp",
+     "references": [
+      "find /tmp -type f ! -name '*.jpg'"
+     ],
+     "raw": "find /tmp -type f -name \"*.jpg\" -not -type d -exec rm {} \\;",
+     "pred": "find /tmp -type f -name \"*.jpg\" -not -type d -exec rm {} \\;",
+     "ms": 674.2648939980427,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-97",
+     "intent": "find files modified after 2026-11-01 under /home",
+     "references": [
+      "find /home -type f -newermt '2026-11-01'"
+     ],
+     "raw": "find /home -type f -mtime +2026-11-01",
+     "pred": "find /home -type f -mtime +2026-11-01",
+     "ms": 683.7298509999528,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-98",
+     "intent": "which are the files modified since midnight under /opt",
+     "references": [
+      "find /opt -daystart -type f -mtime 0"
+     ],
+     "raw": "find /opt -type f -mtime -1",
+     "pred": "find /opt -type f -mtime -1",
+     "ms": 356.5227029976086,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-99",
+     "intent": "find PNG images with metadata changed in the past 2 days in /etc",
+     "references": [
+      "find /etc -type f -name '*.png' -ctime -2"
+     ],
+     "raw": "find /etc -type f -name \"*.png\" -exec md5sum {} \\; | awk '{print $1}' | sort -n | head -n 20",
+     "pred": "find /etc -type f -name \"*.png\" -exec md5sum {} \\; | awk '{print $1}' | sort -n | head -n 20",
+     "ms": 1091.183799006103,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-100",
+     "intent": "find all config files under /opt following symlinks",
+     "references": [
+      "find -L /opt -type f -name '*.conf'"
+     ],
+     "raw": "find /opt -type f -name '*.conf' -exec ls -l {} \\; | grep -v '^d' | awk '{print $9}' | sed 's/^[a-zA-Z0-9_]*//g'",
+     "pred": "find /opt -type f -name '*.conf' -exec ls -l {} \\; | grep -v '^d' | awk '{print $9}' | sed 's/^[a-zA-Z0-9_]*//g'",
+     "ms": 1420.5919560045004,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-101",
+     "intent": "locate anything empty inside src/",
+     "references": [
+      "find src -empty"
+     ],
+     "raw": "locate src/",
+     "pred": null,
+     "ms": 156.60315699642524,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-102",
+     "intent": "show backup files under /tmp",
+     "references": [
+      "find /tmp -type f -name '*.bak'"
+     ],
+     "raw": "find /tmp -type f -name '*.bak'",
+     "pred": "find /tmp -type f -name '*.bak'",
+     "ms": 381.9923160044709,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-103",
+     "intent": "give me files in group wheel in the temp directory",
+     "references": [
+      "find /tmp -group wheel"
+     ],
+     "raw": "find /tmp -type f -group wheel",
+     "pred": "find /tmp -type f -group wheel",
+     "ms": 328.6233630060451,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-104",
+     "intent": "get files with no owner in cwd?",
+     "references": [
+      "find . -nouser"
+     ],
+     "raw": "find . -type f -exec stat -c \"%U\" {} \\; | grep -v 'root'",
+     "pred": "find . -type f -exec stat -c \"%U\" {} \\; | grep -v 'root'",
+     "ms": 700.1195260017994,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-105",
+     "intent": "get files larger than 100MB in ~",
+     "references": [
+      "find ~ -type f -size +100M"
+     ],
+     "raw": "find ~ -type f -size +100M",
+     "pred": "find ~ -type f -size +100M",
+     "ms": 434.6691329992609,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-106",
+     "intent": "Search for .yaml files accessed in the last 5 minutes in /etc",
+     "references": [
+      "find /etc -type f -name '*.yaml' -amin -5"
+     ],
+     "raw": "find /etc -type f -name \"*.yaml\" -mtime -5 -exec rm {} \\;",
+     "pred": "find /etc -type f -name \"*.yaml\" -mtime -5 -exec rm {} \\;",
+     "ms": 671.0787199990591,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-107",
+     "intent": "Find markdown files in /home contain localhost",
+     "references": [
+      "find /home -type f -name '*.md' -exec grep -l 'localhost' {} +"
+     ],
+     "raw": "find /home -type f -name \"*.md\" -exec grep -q \"localhost\" {} \\;",
+     "pred": "find /home -type f -name \"*.md\" -exec grep -q \"localhost\" {} \\;",
+     "ms": 665.930423005193,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-108",
+     "intent": "which are the nobody's files under my home folder",
+     "references": [
+      "find ~ -user nobody"
+     ],
+     "raw": "find /home -type f -name \"*.nogroup\"",
+     "pred": "find /home -type f -name \"*.nogroup\"",
+     "ms": 433.41715000133263,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-109",
+     "intent": "list all .iso files under my home folder at most 2 levels deep",
+     "references": [
+      "find ~ -maxdepth 2 -type f -name '*.iso'"
+     ],
+     "raw": "find /home -type f -name \"*.iso\" -maxdepth 2",
+     "pred": "find /home -type f -name \"*.iso\" -maxdepth 2",
+     "ms": 541.0984600021038,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-110",
+     "intent": "give me a file named package.json under src?",
+     "references": [
+      "find src -name 'package.json'"
+     ],
+     "raw": "find src -type f -name package.json",
+     "pred": "find src -type f -name package.json",
+     "ms": 335.3124069981277,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-111",
+     "intent": "look for files starting with draft under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name 'draft*'"
+     ],
+     "raw": "find /usr/bin -type f -name 'draft*'",
+     "pred": "find /usr/bin -type f -name 'draft*'",
+     "ms": 413.17806099687004,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-112",
+     "intent": "list compressed .gz files under /var/log contain localhost",
+     "references": [
+      "find /var/log -type f -name '*.gz' -exec grep -l 'localhost' {} +"
+     ],
+     "raw": "find /var/log -type f -name \"*.gz\" -exec grep -l localhost {} \\;",
+     "pred": "find /var/log -type f -name \"*.gz\" -exec grep -l localhost {} \\;",
+     "ms": 642.1352100005606,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-113",
+     "intent": "give me files with temp in the name under the web root /srv/www",
+     "references": [
+      "find /srv/www -name '*temp*'"
+     ],
+     "raw": "find /srv/www -type f -name '*temp'",
+     "pred": "find /srv/www -type f -name '*temp'",
+     "ms": 435.7205950000207,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-114",
+     "intent": "locate .bak files inside /var/log",
+     "references": [
+      "find /var/log -type f -name '*.bak'"
+     ],
+     "raw": "locate .bak /var/log",
+     "pred": null,
+     "ms": 241.3041890031309,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-115",
+     "intent": "search for .sh files under /etc",
+     "references": [
+      "find /etc -type f -name '*.sh'"
+     ],
+     "raw": "find /etc -type f -name '*.sh'",
+     "pred": "find /etc -type f -name '*.sh'",
+     "ms": 382.541957005742,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-116",
+     "intent": "search for compressed .gz files in /tmp",
+     "references": [
+      "find /tmp -type f -name '*.gz'"
+     ],
+     "raw": "find /tmp -type f -name \"*.gz\" -exec gzip -d {} \\;",
+     "pred": "find /tmp -type f -name \"*.gz\" -exec gzip -d {} \\;",
+     "ms": 581.4406460049213,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-117",
+     "intent": "number of logs in /etc",
+     "references": [
+      "find /etc -type f -name '*.log' | wc -l"
+     ],
+     "raw": "find /etc -type f -name '*.log' | wc -l",
+     "pred": "find /etc -type f -name '*.log' | wc -l",
+     "ms": 492.65448399819434,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-118",
+     "intent": "locate the 10 largest files under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -printf '%s %p\\n' | sort -rn | head -n 10"
+     ],
+     "raw": "locate -r /srv/www -type f -size +10M",
+     "pred": null,
+     "ms": 517.6813389989547,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-119",
+     "intent": "look for .txt files under my home folder",
+     "references": [
+      "find ~ -type f -name '*.txt'"
+     ],
+     "raw": "find ~ -type f -name \"*.txt\"",
+     "pred": "find ~ -type f -name \"*.txt\"",
+     "ms": 355.19101299723843,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-120",
+     "intent": "count .csv files inside src/",
+     "references": [
+      "find src -type f -name '*.csv' | wc -l"
+     ],
+     "raw": "find src/ -type f -name \"*.csv\" | wc -l",
+     "pred": "find src/ -type f -name \"*.csv\" | wc -l",
+     "ms": 476.20853400439955,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-121",
+     "intent": "give me PNG images inside /var/log null-separated for xargs",
+     "references": [
+      "find /var/log -type f -name '*.png' -print0"
+     ],
+     "raw": "find /var/log -type f -name '*.png' | xargs -0 -I {} echo {}",
+     "pred": "find /var/log -type f -name '*.png' | xargs -0 -I {} echo {}",
+     "ms": 689.5298320014263,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-122",
+     "intent": "list all files older than main.c under /home",
+     "references": [
+      "find /home -type f ! -newer main.c"
+     ],
+     "raw": "find /home -type f -name \"main.c\" -mtime +1",
+     "pred": "find /home -type f -name \"main.c\" -mtime +1",
+     "ms": 511.784958995122,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-123",
+     "intent": "give me .png files on the whole system",
+     "references": [
+      "find / -type f -name '*.png'"
+     ],
+     "raw": "find / -type f -name \"*.png\"",
+     "pred": "find / -type f -name \"*.png\"",
+     "ms": 349.3185059996904,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-124",
+     "intent": "ls -l files larger than 50KB",
+     "references": [
+      "find . -type f -size +50k -exec ls -lh {} +"
+     ],
+     "raw": "ls -l /path/to/directory | grep -E '\\d{5,}' | sort -n | head -n 10",
+     "pred": null,
+     "ms": 850.8828370031551,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-125",
+     "intent": "find all files whose name contains 2024 in the current directory",
+     "references": [
+      "find . -name '*2024*'"
+     ],
+     "raw": "find . -name \"*2024*\"",
+     "pred": "find . -name \"*2024*\"",
+     "ms": 384.0132480036118,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-126",
+     "intent": "locate files bigger than 1 gigabyte under /opt",
+     "references": [
+      "find /opt -type f -size +1G"
+     ],
+     "raw": "locate /opt -type f -size +1G",
+     "pred": null,
+     "ms": 378.42123399605043,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-127",
+     "intent": "list all files modified between 2026-01-01 and 2026-03-31 under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -newermt '2026-01-01' ! -newermt '2026-03-31'"
+     ],
+     "raw": "find /usr/bin -type f -mtime 2026-01-01 -mtime +26 -exec ls -l {} \\;",
+     "pred": "find /usr/bin -type f -mtime 2026-01-01 -mtime +26 -exec ls -l {} \\;",
+     "ms": 1085.470815996814,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-128",
+     "intent": "How many directories are under src",
+     "references": [
+      "find src -type d | wc -l"
+     ],
+     "raw": "find src -type d -maxdepth 1",
+     "pred": "find src -type d -maxdepth 1",
+     "ms": 340.45120700466214,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-129",
+     "intent": "show files readable and writable by owner and group and readable by others in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -perm -664"
+     ],
+     "raw": "find /usr/bin -type f -perm 644 -exec ls -l {} \\; | grep -E '^-rwxr-xr-x'",
+     "pred": "find /usr/bin -type f -perm 644 -exec ls -l {} \\; | grep -E '^-rwxr-xr-x'",
+     "ms": 1159.2820760051836,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-130",
+     "intent": "list all files starting with old from root",
+     "references": [
+      "find / -type f -name 'old*'"
+     ],
+     "raw": "find /root -type f -name 'old*'",
+     "pred": "find /root -type f -name 'old*'",
+     "ms": 372.3738940025214,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-131",
+     "intent": "give me files newer than build.stamp from root",
+     "references": [
+      "find / -type f -newer build.stamp"
+     ],
+     "raw": "find /root -type f -newer build.stamp",
+     "pred": "find /root -type f -newer build.stamp",
+     "ms": 375.4581790053635,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-132",
+     "intent": "get files with setuid permission in /opt",
+     "references": [
+      "find /opt -type f -perm -4000"
+     ],
+     "raw": "find /opt -type f -perm 400 -exec ls -l {} \\;",
+     "pred": "find /opt -type f -perm 400 -exec ls -l {} \\;",
+     "ms": 676.8815239993273,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-133",
+     "intent": "get files with mode exactly 644 in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -perm 644"
+     ],
+     "raw": "find /usr/bin -type f -perm 644",
+     "pred": "find /usr/bin -type f -perm 644",
+     "ms": 439.77211300079944,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-134",
+     "intent": "which are the files whose name contains test in the temp directory",
+     "references": [
+      "find /tmp -name '*test*'"
+     ],
+     "raw": "find /tmp -type f -name '*test*'",
+     "pred": "find /tmp -type f -name '*test*'",
+     "ms": 408.37782999733463,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-135",
+     "intent": "which are the .txt files in /srv/www no deeper than 3 levels",
+     "references": [
+      "find /srv/www -maxdepth 3 -type f -name '*.txt'"
+     ],
+     "raw": "find /srv/www -type f -name \"*.txt\" -maxdepth 3",
+     "pred": "find /srv/www -type f -name \"*.txt\" -maxdepth 3",
+     "ms": 559.4658920017537,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-136",
+     "intent": "show me temp files in the config directory /etc without recursing",
+     "references": [
+      "find /etc -maxdepth 1 -type f -name '*.tmp'"
+     ],
+     "raw": "find /etc -type f -name 'temp*' -exec rm {} \\;",
+     "pred": "find /etc -type f -name 'temp*' -exec rm {} \\;",
+     "ms": 562.5141779964906,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-137",
+     "intent": "find files I can't read",
+     "references": [
+      "find . -type f ! -readable"
+     ],
+     "raw": "find / -type f -exec ls -l {} \\; | grep -v 'rwxr-xr-x'",
+     "pred": "find / -type f -exec ls -l {} \\; | grep -v 'rwxr-xr-x'",
+     "ms": 730.4153389995918,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-138",
+     "intent": "get all .sh and .js files under /usr/bin",
+     "references": [
+      "find /usr/bin -type f \\( -name '*.sh' -o -name '*.js' \\)"
+     ],
+     "raw": "find /usr/bin -type f -name '*.sh' -o -name '*.js'",
+     "pred": "find /usr/bin -type f -name '*.sh' -o -name '*.js'",
+     "ms": 744.774786006019,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-139",
+     "intent": "Show files not owned by deploy in /srv/www",
+     "references": [
+      "find /srv/www -type f ! -user deploy"
+     ],
+     "raw": "find /srv/www -type f -not -exec stat {} \\; | grep -v deploy",
+     "pred": "find /srv/www -type f -not -exec stat {} \\; | grep -v deploy",
+     "ms": 665.0321120032459,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-140",
+     "intent": "find files older than a year in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -mtime +365"
+     ],
+     "raw": "find /usr/bin -type f -mtime +365 -exec rm {} \\;",
+     "pred": "find /usr/bin -type f -mtime +365 -exec rm {} \\;",
+     "ms": 594.6741760053555,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-141",
+     "intent": "which C source files contain password",
+     "references": [
+      "find . -type f -name '*.c' -exec grep -l 'password' {} +"
+     ],
+     "raw": "find /usr/include -type f -name '*.[ch]' -exec grep -oE '[a-zA-Z0-9_]*' {} \\;",
+     "pred": "find /usr/include -type f -name '*.[ch]' -exec grep -oE '[a-zA-Z0-9_]*' {} \\;",
+     "ms": 914.1970939963358,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-142",
+     "intent": "give me files with metadata changed in the past 2 days under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -ctime -2"
+     ],
+     "raw": "find /srv/www -type f -mtime -2 -exec ls -l {} \\;",
+     "pred": "find /srv/www -type f -mtime -2 -exec ls -l {} \\;",
+     "ms": 638.1899710031576,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-143",
+     "intent": "list all files under any tests directory in /srv/www",
+     "references": [
+      "find /srv/www -type f -path '*/tests/*'"
+     ],
+     "raw": "find /srv/www -type f -name '*.tests'",
+     "pred": "find /srv/www -type f -name '*.tests'",
+     "ms": 404.3750540004112,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-144",
+     "intent": "Which are the files more than 100 megabytes under /home",
+     "references": [
+      "find /home -type f -size +100M"
+     ],
+     "raw": "find /home -type f -size +100M",
+     "pred": "find /home -type f -size +100M",
+     "ms": 463.90651700494345,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-145",
+     "intent": "locate files under any logs directory inside /var/log",
+     "references": [
+      "find /var/log -type f -path '*/logs/*'"
+     ],
+     "raw": "locate /var/log/*.log",
+     "pred": null,
+     "ms": 248.0129149989807,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-146",
+     "intent": "which are the shell scripts in /usr/bin excluding dist",
+     "references": [
+      "find /usr/bin -name dist -prune -o -type f -name '*.sh' -print"
+     ],
+     "raw": "find /usr/bin -type f -name '*.sh' -not -name 'dist'",
+     "pred": "find /usr/bin -type f -name '*.sh' -not -name 'dist'",
+     "ms": 594.0971489981166,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-147",
+     "intent": "number of .conf files",
+     "references": [
+      "find . -type f -name '*.conf' | wc -l"
+     ],
+     "raw": "find /opt/tools -type f -name '*.conf' | wc -l",
+     "pred": "find /opt/tools -type f -name '*.conf' | wc -l",
+     "ms": 487.963548002881,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-148",
+     "intent": "show ISO images inside /var/log excluding .git",
+     "references": [
+      "find /var/log -name .git -prune -o -type f -name '*.iso' -print"
+     ],
+     "raw": "find /var/log -type f -name '*.iso' -not -name '.git'",
+     "pred": "find /var/log -type f -name '*.iso' -not -name '.git'",
+     "ms": 594.0204910002649,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-149",
+     "intent": "delete all backup files under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -name '*.bak' -delete"
+     ],
+     "raw": "find /srv/www -type f -name '*.bak' -delete",
+     "pred": "find /srv/www -type f -name '*.bak' -delete",
+     "ms": 456.61827699950663,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-150",
+     "intent": "list .html pages across the entire filesystem",
+     "references": [
+      "find / -type f -name '*.html'"
+     ],
+     "raw": "find / -type f -name \"*.html\"",
+     "pred": "find / -type f -name \"*.html\"",
+     "ms": 345.71641399816144,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-151",
+     "intent": "show empty folders under /usr/bin",
+     "references": [
+      "find /usr/bin -type d -empty"
+     ],
+     "raw": "find /usr/bin -type d -empty -delete",
+     "pred": "find /usr/bin -type d -empty -delete",
+     "ms": 369.0544109995244,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-152",
+     "intent": "list with sizes files larger than 1GB under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -size +1G -exec ls -lh {} +"
+     ],
+     "raw": "find /srv/www -type f -size +1G -exec ls -lh {} \\;",
+     "pred": "find /srv/www -type f -size +1G -exec ls -lh {} \\;",
+     "ms": 650.951941999665,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-153",
+     "intent": "show files whose name contains report regardless of case in /var/log",
+     "references": [
+      "find /var/log -iname '*report*'"
+     ],
+     "raw": "find /var/log -type f -name '*report*' -exec grep -o . {} \\; | sort | uniq",
+     "pred": "find /var/log -type f -name '*report*' -exec grep -o . {} \\; | sort | uniq",
+     "ms": 763.9657160034403,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-154",
+     "intent": "show files larger than 50KB in /srv/www",
+     "references": [
+      "find /srv/www -type f -size +50k"
+     ],
+     "raw": "find /srv/www -type f -size +50k",
+     "pred": "find /srv/www -type f -size +50k",
+     "ms": 437.9221970011713,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-155",
+     "intent": "give me files whose path doesn't include .cache",
+     "references": [
+      "find . -type f -not -path '*/.cache/*'"
+     ],
+     "raw": "find /srv/cache -type f ! -name '*.cache'",
+     "pred": "find /srv/cache -type f ! -name '*.cache'",
+     "ms": 438.9161720027914,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-156",
+     "intent": "find all files bigger than 1 gigabyte in ~",
+     "references": [
+      "find ~ -type f -size +1G"
+     ],
+     "raw": "find ~ -type f -size +1G",
+     "pred": "find ~ -type f -size +1G",
+     "ms": 356.2343250014237,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-157",
+     "intent": "copy all text files in home to ~/copies",
+     "references": [
+      "find ~ -type f -name '*.txt' -exec cp {} ~/copies \\;"
+     ],
+     "raw": "cp -r /home/user ~/copies",
+     "pred": null,
+     "ms": 294.0438279983937,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-158",
+     "intent": "look for files older than main.c in the temp directory",
+     "references": [
+      "find /tmp -type f ! -newer main.c"
+     ],
+     "raw": "find /temp -type f -name \"main.c\" -mtime +1",
+     "pred": "find /temp -type f -name \"main.c\" -mtime +1",
+     "ms": 521.5753109951038,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-159",
+     "intent": "Show me a file named needle on the whole system",
+     "references": [
+      "find / -name 'needle'"
+     ],
+     "raw": "find / -name needle",
+     "pred": "find / -name needle",
+     "ms": 228.64048599876696,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-160",
+     "intent": "show me .pdf files changed within 7 days under src",
+     "references": [
+      "find src -type f -name '*.pdf' -mtime -7"
+     ],
+     "raw": "find src -type f -name \"*.pdf\" -mtime +7 -exec rm {} \\;",
+     "pred": "find src -type f -name \"*.pdf\" -mtime +7 -exec rm {} \\;",
+     "ms": 649.8129069950664,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-161",
+     "intent": "list all the 20 largest files in /opt",
+     "references": [
+      "find /opt -type f -printf '%s %p\\n' | sort -rn | head -n 20"
+     ],
+     "raw": "find /opt -type f -size +20M -exec ls -l {} \\; | sort -nr | head -n 20",
+     "pred": "find /opt -type f -size +20M -exec ls -l {} \\; | sort -nr | head -n 20",
+     "ms": 907.25828599534,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-162",
+     "intent": "search for files larger than 500MB in /tmp",
+     "references": [
+      "find /tmp -type f -size +500M"
+     ],
+     "raw": "find /tmp -type f -size +500M",
+     "pred": "find /tmp -type f -size +500M",
+     "ms": 466.96389299904695,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-163",
+     "intent": "locate .html pages in the temp directory not in subdirectories",
+     "references": [
+      "find /tmp -maxdepth 1 -type f -name '*.html'"
+     ],
+     "raw": "locate .html /tmp -not -type d",
+     "pred": null,
+     "ms": 378.4008080037893,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-164",
+     "intent": "Get files in /usr/bin whose path doesn't include build",
+     "references": [
+      "find /usr/bin -type f -not -path '*/build/*'"
+     ],
+     "raw": "find /usr/bin -type f -name '*.sh' -not -path '*/build*'",
+     "pred": "find /usr/bin -type f -name '*.sh' -not -path '*/build*'",
+     "ms": 632.6846129959449,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-165",
+     "intent": "list all jpg, jpeg or png images using a regex in this folder",
+     "references": [
+      "find . -type f -regextype posix-extended -iregex '.*\\.(jpe?g|png)'"
+     ],
+     "raw": "find /path/to/folder -type f -name \"*.jpg|*.jpeg|*.png\"",
+     "pred": "find /path/to/folder -type f -name \"*.jpg|*.jpeg|*.png\"",
+     "ms": 638.8874490003218,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-166",
+     "intent": "Find csv files contain error",
+     "references": [
+      "find . -type f -name '*.csv' -exec grep -l 'error' {} +"
+     ],
+     "raw": "find /srv/cache -type f -name \"*.csv\" -exec grep -E '.*error.*' {} \\;",
+     "pred": "find /srv/cache -type f -name \"*.csv\" -exec grep -E '.*error.*' {} \\;",
+     "ms": 725.5685900017852,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-167",
+     "intent": "Look for broken symlinks under /var/log",
+     "references": [
+      "find /var/log -xtype l"
+     ],
+     "raw": "find /var/log -type l -exec ls -l {} \\; -exec rm {} \\;",
+     "pred": "find /var/log -type l -exec ls -l {} \\; -exec rm {} \\;",
+     "ms": 646.9224550019135,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-168",
+     "intent": "get JPG images in all home directories no deeper than 3 levels",
+     "references": [
+      "find /home -maxdepth 3 -type f -name '*.jpg'"
+     ],
+     "raw": "find /home -type f -name \"*.jpg\" -maxdepth 3",
+     "pred": "find /home -type f -name \"*.jpg\" -maxdepth 3",
+     "ms": 528.3056999978726,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-169",
+     "intent": "list all files older than last_backup in /usr/bin",
+     "references": [
+      "find /usr/bin -type f ! -newer last_backup"
+     ],
+     "raw": "find /usr/bin -type f -mtime +1 -exec ls -l {} \\;",
+     "pred": "find /usr/bin -type f -mtime +1 -exec ls -l {} \\;",
+     "ms": 589.962080004625,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-170",
+     "intent": "give me files with exactly 600 permissions under /usr/bin?",
+     "references": [
+      "find /usr/bin -type f -perm 600"
+     ],
+     "raw": "find /usr/bin -type f -perm 600",
+     "pred": "find /usr/bin -type f -perm 600",
+     "ms": 467.8476509943721,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-171",
+     "intent": "show all character devices across the entire filesystem",
+     "references": [
+      "find / -type c"
+     ],
+     "raw": "find / -type c",
+     "pred": "find / -type c",
+     "ms": 219.03139200003352,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-172",
+     "intent": "list all compressed .gz files under the current dir?",
+     "references": [
+      "find . -type f -name '*.gz'"
+     ],
+     "raw": "find . -type f -name \"*.gz\"",
+     "pred": "find . -type f -name \"*.gz\"",
+     "ms": 355.75606899510603,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-173",
+     "intent": "List .md files in my home directory following symlinks",
+     "references": [
+      "find -L ~ -type f -name '*.md'"
+     ],
+     "raw": "find /home -type f -name \"*.md\" -exec ls -l {} \\;",
+     "pred": "find /home -type f -name \"*.md\" -exec ls -l {} \\;",
+     "ms": 608.9442779993988,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-174",
+     "intent": "list all files and folders changed within the last 24 hours on the whole system",
+     "references": [
+      "find / -mtime -1"
+     ],
+     "raw": "find / -type f -mtime +24 -exec ls -l {} \\;",
+     "pred": "find / -type f -mtime +24 -exec ls -l {} \\;",
+     "ms": 601.0769810018246,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-175",
+     "intent": "show bob's files under /opt",
+     "references": [
+      "find /opt -user bob"
+     ],
+     "raw": "find /opt -type f -name 'bob*'",
+     "pred": "find /opt -type f -name 'bob*'",
+     "ms": 407.9218100014259,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-176",
+     "intent": "get www-data's files in /home",
+     "references": [
+      "find /home -user www-data"
+     ],
+     "raw": "find /home/www-data -type f -name '*.txt'",
+     "pred": "find /home/www-data -type f -name '*.txt'",
+     "ms": 426.33299300359795,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-177",
+     "intent": "give me all .gz and .iso files under /tmp",
+     "references": [
+      "find /tmp -type f \\( -name '*.gz' -o -name '*.iso' \\)"
+     ],
+     "raw": "find /tmp -type f -name \"*.gz\" -o -name \"*.iso\"",
+     "pred": "find /tmp -type f -name \"*.gz\" -o -name \"*.iso\"",
+     "ms": 631.4230619973387,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-178",
+     "intent": "which HTML files under /var/log contain error",
+     "references": [
+      "find /var/log -type f -name '*.html' -exec grep -l 'error' {} +"
+     ],
+     "raw": "find /var/log -type f -name \"*.html\" -exec grep -i \"error\" {} \\;",
+     "pred": "find /var/log -type f -name \"*.html\" -exec grep -i \"error\" {} \\;",
+     "ms": 724.1365619993303,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-179",
+     "intent": "look for .json files here null-separated for xargs",
+     "references": [
+      "find . -type f -name '*.json' -print0"
+     ],
+     "raw": "find /srv/cache -type f -name '*.json' | xargs -0 -I {} echo {} | tr '\\n' ' '",
+     "pred": "find /srv/cache -type f -name '*.json' | xargs -0 -I {} echo {} | tr '\\n' ' '",
+     "ms": 977.0000610005809,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-180",
+     "intent": "list all case-insensitive search for names containing test inside src/",
+     "references": [
+      "find src -iname '*test*'"
+     ],
+     "raw": "find src/ -type f -name \"*test*\" -exec grep -i \"test\" {} \\;",
+     "pred": "find src/ -type f -name \"*test*\" -exec grep -i \"test\" {} \\;",
+     "ms": 724.0455509963795,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-181",
+     "intent": "list files whose status changed in the last 15 minutes in /tmp",
+     "references": [
+      "find /tmp -type f -cmin -15"
+     ],
+     "raw": "find /tmp -type f -mtime +15 -exec ls -l {} \\;",
+     "pred": "find /tmp -type f -mtime +15 -exec ls -l {} \\;",
+     "ms": 623.0799330005539,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-182",
+     "intent": "find all files modified in the last hour in the src directory",
+     "references": [
+      "find src -type f -mmin -60"
+     ],
+     "raw": "find src -type f -mtime -1",
+     "pred": "find src -type f -mtime -1",
+     "ms": 347.80679299728945,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-183",
+     "intent": "show me files smaller than 10KB on the whole system",
+     "references": [
+      "find / -type f -size -10k"
+     ],
+     "raw": "find / -type f -size 10k",
+     "pred": "find / -type f -size 10k",
+     "ms": 400.1948290024302,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-184",
+     "intent": "show files with no valid group under /opt",
+     "references": [
+      "find /opt -nogroup"
+     ],
+     "raw": "find /opt -type f -exec stat -c \"%G\" {} \\; | grep -v '0'",
+     "pred": "find /opt -type f -exec stat -c \"%G\" {} \\; | grep -v '0'",
+     "ms": 726.8123800022295,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-185",
+     "intent": "show files bigger than 1 gigabyte in the temp directory",
+     "references": [
+      "find /tmp -type f -size +1G"
+     ],
+     "raw": "find /tmp -type f -size +1G",
+     "pred": "find /tmp -type f -size +1G",
+     "ms": 385.6679119999171,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-186",
+     "intent": "which are the files between 1MB and 10MB in home",
+     "references": [
+      "find ~ -type f -size +1M -size -10M"
+     ],
+     "raw": "find /home -type f -size +10M -size -1MB",
+     "pred": "find /home -type f -size +10M -size -1MB",
+     "ms": 565.0643929984653,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-187",
+     "intent": "list all files not owned by bob in the current directory",
+     "references": [
+      "find . -type f ! -user bob"
+     ],
+     "raw": "find . -type f ! -user bob",
+     "pred": "find . -type f ! -user bob",
+     "ms": 332.95891500165453,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-188",
+     "intent": "find files over 10 megs under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -size +10M"
+     ],
+     "raw": "find /srv/www -type f -size +10M",
+     "pred": "find /srv/www -type f -size +10M",
+     "ms": 458.0175709998002,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-189",
+     "intent": "Run file on every file under the web root /srv/www securely from each file's directory",
+     "references": [
+      "find /srv/www -type f -execdir file {} +"
+     ],
+     "raw": "find /srv/www -type f -exec chmod 644 {} \\;",
+     "pred": "find /srv/www -type f -exec chmod 644 {} \\;",
+     "ms": 582.0450239989441,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-190",
+     "intent": "find all files starting with draft in the temp directory?",
+     "references": [
+      "find /tmp -type f -name 'draft*'"
+     ],
+     "raw": "find /tmp -type f -name 'draft*'",
+     "pred": "find /tmp -type f -name 'draft*'",
+     "ms": 381.1744440026814,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-191",
+     "intent": "find files whose status changed in the last 15 minutes under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -cmin -15"
+     ],
+     "raw": "find /usr/bin -type f -mtime +15 -exec rm {} \\;",
+     "pred": "find /usr/bin -type f -mtime +15 -exec rm {} \\;",
+     "ms": 592.5005489989417,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-192",
+     "intent": "find just one hosts in /srv/www",
+     "references": [
+      "find /srv/www -name 'hosts' -print -quit"
+     ],
+     "raw": "find /srv/www -type f -name '*.html' -exec grep -oE '[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}' {} \\; | uniq | sort -n | head -n 1",
+     "pred": "find /srv/www -type f -name '*.html' -exec grep -oE '[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}' {} \\; | uniq | sort -n | head -n 1",
+     "ms": 1829.9551839954802,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-193",
+     "intent": "find files changed in the past 10 min under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -mmin -10"
+     ],
+     "raw": "find /usr/bin -type f -mtime -10 -exec rm {} \\;",
+     "pred": "find /usr/bin -type f -mtime -10 -exec rm {} \\;",
+     "ms": 588.9750920032384,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-194",
+     "intent": "list all .log files modified today everywhere",
+     "references": [
+      "find / -type f -name '*.log' -mtime 0"
+     ],
+     "raw": "find / -type f -name \"*.log\" -mtime +1",
+     "pred": "find / -type f -name \"*.log\" -mtime +1",
+     "ms": 454.48017900343984,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-195",
+     "intent": "compress log files older than a week in /var/log",
+     "references": [
+      "find /var/log -type f -name '*.log' -mtime +7 -exec gzip {} \\;"
+     ],
+     "raw": "find /var/log -type f -name \"*.log\" -mtime +7 -exec gzip {} \\;",
+     "pred": "find /var/log -type f -name \"*.log\" -mtime +7 -exec gzip {} \\;",
+     "ms": 715.7332200004021,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-196",
+     "intent": "find .js files in ~ contain TODO",
+     "references": [
+      "find ~ -type f -name '*.js' -exec grep -l 'TODO' {} +"
+     ],
+     "raw": "find ~ -type f -name \"*.js\" -exec grep -q \"TODO\" {} \\;",
+     "pred": "find ~ -type f -name \"*.js\" -exec grep -q \"TODO\" {} \\;",
+     "ms": 633.8423380002496,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-197",
+     "intent": "find files over 2 gigabytes inside src/",
+     "references": [
+      "find src -type f -size +2G"
+     ],
+     "raw": "find src/ -type f -size +2G",
+     "pred": "find src/ -type f -size +2G",
+     "ms": 384.10186499822885,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-198",
+     "intent": "get files that are setuid in /etc",
+     "references": [
+      "find /etc -type f -perm -4000"
+     ],
+     "raw": "find /etc -type f -exec ls -l {} \\; | grep -E 'UID=0'",
+     "pred": "find /etc -type f -exec ls -l {} \\; | grep -E 'UID=0'",
+     "ms": 686.8125780019909,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-199",
+     "intent": "purge .iso files not accessed in 90 days under /tmp",
+     "references": [
+      "find /tmp -type f -name '*.iso' -atime +90 -delete"
+     ],
+     "raw": "find /tmp -type f -name \"*.iso\" -mtime +90 -exec rm {} \\;",
+     "pred": "find /tmp -type f -name \"*.iso\" -mtime +90 -exec rm {} \\;",
+     "ms": 696.536894000019,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-200",
+     "intent": "find .bak files larger than 10MB under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f -name '*.bak' -size +10M"
+     ],
+     "raw": "find /srv/www -type f -name \"*.bak\" -size +10M -exec rm {} \\;",
+     "pred": "find /srv/www -type f -name \"*.bak\" -size +10M -exec rm {} \\;",
+     "ms": 758.3211689998279,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-201",
+     "intent": "show files named like IMG_1234.jpg across the entire filesystem",
+     "references": [
+      "find / -type f -regextype posix-extended -regex '.*/IMG_[0-9]{4}\\.jpg'"
+     ],
+     "raw": "find / -name IMG_1234.jpg",
+     "pred": "find / -name IMG_1234.jpg",
+     "ms": 598.0804009959684,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-202",
+     "intent": "which are the files not executable by anyone in the temp directory",
+     "references": [
+      "find /tmp -type f ! -perm /111"
+     ],
+     "raw": "find /tmp -type f ! -exec test -x {} \\;",
+     "pred": "find /tmp -type f ! -exec test -x {} \\;",
+     "ms": 503.84546099667205,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-203",
+     "intent": "show jpg files under /var/log following symlinks",
+     "references": [
+      "find -L /var/log -type f -name '*.jpg'"
+     ],
+     "raw": "find /var/log -type f -name \"*.jpg\" -exec ls -l {} \\; -exec rm {} \\;",
+     "pred": "find /var/log -type f -name \"*.jpg\" -exec ls -l {} \\; -exec rm {} \\;",
+     "ms": 783.6837220020243,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-204",
+     "intent": "which are the .c files in /usr/bin following symlinks",
+     "references": [
+      "find -L /usr/bin -type f -name '*.c'"
+     ],
+     "raw": "find /usr/bin -type f -name '*.c' -exec ls -l {} \\;",
+     "pred": "find /usr/bin -type f -name '*.c' -exec ls -l {} \\;",
+     "ms": 639.9406049968093,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-205",
+     "intent": "remove empty directories in the config directory /etc",
+     "references": [
+      "find /etc -type d -empty -delete"
+     ],
+     "raw": "find /etc/config -type d -empty -delete",
+     "pred": "find /etc/config -type d -empty -delete",
+     "ms": 426.4745659966138,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-206",
+     "intent": "show me file sizes in bytes with paths in /tmp",
+     "references": [
+      "find /tmp -type f -printf '%s %p\\n'"
+     ],
+     "raw": "find /tmp -type f -exec du -sh {} \\;",
+     "pred": "find /tmp -type f -exec du -sh {} \\;",
+     "ms": 460.44698300102027,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-207",
+     "intent": "give me .yaml files under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.yaml'"
+     ],
+     "raw": "find /usr/bin -type f -name '*.yaml'",
+     "pred": "find /usr/bin -type f -name '*.yaml'",
+     "ms": 402.64560600189725,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-208",
+     "intent": "show me www-data's files in /home",
+     "references": [
+      "find /home -user www-data"
+     ],
+     "raw": "find /home/www-data -type f -name '*.txt'",
+     "pred": "find /home/www-data -type f -name '*.txt'",
+     "ms": 425.42005800351035,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-209",
+     "intent": "find all all files in /etc",
+     "references": [
+      "find /etc -type f"
+     ],
+     "raw": "find /etc -type f",
+     "pred": "find /etc -type f",
+     "ms": 234.34004099544836,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-210",
+     "intent": "give me files opened within 24 hours under src",
+     "references": [
+      "find src -type f -atime -1"
+     ],
+     "raw": "find src -type f -mtime +24",
+     "pred": "find src -type f -mtime +24",
+     "ms": 382.78477099811425,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-211",
+     "intent": "Show me files and folders modified in the last 10 minutes in /srv/www",
+     "references": [
+      "find /srv/www -mmin -10"
+     ],
+     "raw": "find /srv/www -type f -mtime -10 -exec ls -l {} \\;",
+     "pred": "find /srv/www -type f -mtime -10 -exec ls -l {} \\;",
+     "ms": 649.0797299993574,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-212",
+     "intent": "find all .json files over 100M in /var/log",
+     "references": [
+      "find /var/log -type f -name '*.json' -size +100M"
+     ],
+     "raw": "find /var/log -type f -name \"*.json\" -size +100M",
+     "pred": "find /var/log -type f -name \"*.json\" -size +100M",
+     "ms": 634.1849570017075,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-213",
+     "intent": "find all all .iso and .json files under /tmp",
+     "references": [
+      "find /tmp -type f \\( -name '*.iso' -o -name '*.json' \\)"
+     ],
+     "raw": "find /tmp -type f -name \"*.iso\" -o -name \"*.json\"",
+     "pred": "find /tmp -type f -name \"*.iso\" -o -name \"*.json\"",
+     "ms": 567.6110560016241,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-214",
+     "intent": "show .txt files bigger than 2GB in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.txt' -size +2G"
+     ],
+     "raw": "find /usr/bin -type f -size +2G",
+     "pred": "find /usr/bin -type f -size +2G",
+     "ms": 424.17573599959724,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-215",
+     "intent": "list all the file nginx.conf in /opt",
+     "references": [
+      "find /opt -name 'nginx.conf'"
+     ],
+     "raw": "find /opt -name nginx.conf",
+     "pred": "find /opt -name nginx.conf",
+     "ms": 268.70942899404326,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-216",
+     "intent": "search for files with more than one hard link in the src directory",
+     "references": [
+      "find src -type f -links +1"
+     ],
+     "raw": "find src -type f -exec ls -l {} \\; | grep -v '^l' | sort -n | uniq -c | awk '{print $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $",
+     "pred": "find src -type f -exec ls -l {} \\; | grep -v '^l' | sort -n | uniq -c | awk '{print $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $",
+     "ms": 2652.030953002395,
+     "ok": false,
+     "in_schema": false
+    },
+    {
+     "id": "val-217",
+     "intent": "locate all files in /opt excluding __pycache__ and .cache",
+     "references": [
+      "find /opt \\( -name __pycache__ -o -name .cache \\) -prune -o -type f -print"
+     ],
+     "raw": "locate /opt -type f -not -name '__pycache__' -not -name '.cache'",
+     "pred": null,
+     "ms": 674.747078002838,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-218",
+     "intent": "delete all *.pyc files in all home directories safely handling spaces in names",
+     "references": [
+      "find /home -name '*.pyc' -type f -print0 | xargs -0 rm -f"
+     ],
+     "raw": "find /home -type f -name \"*.pyc\" -exec rm {} \\; -exec rm -rf {} \\;",
+     "pred": "find /home -type f -name \"*.pyc\" -exec rm {} \\; -exec rm -rf {} \\;",
+     "ms": 799.2939750038204,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-219",
+     "intent": "how many PDFs under the current dir?",
+     "references": [
+      "find . -type f -name '*.pdf' | wc -l"
+     ],
+     "raw": "find . -type f -name \"*.pdf\" | wc -l",
+     "pred": "find . -type f -name \"*.pdf\" | wc -l",
+     "ms": 462.6835960007156,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-220",
+     "intent": "List backup files modified in the last 10 minutes in /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.bak' -mmin -10"
+     ],
+     "raw": "find /usr/bin -type f -name \"*.bak\" -mtime -10 -exec rm {} \\;",
+     "pred": "find /usr/bin -type f -name \"*.bak\" -mtime -10 -exec rm {} \\;",
+     "ms": 733.7281820000499,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-221",
+     "intent": "list JSON files in the temp directory contain TODO",
+     "references": [
+      "find /tmp -type f -name '*.json' -exec grep -l 'TODO' {} +"
+     ],
+     "raw": "find /tmp -type f -name \"*.json\" -exec grep -q \"TODO\" {} \\;",
+     "pred": "find /tmp -type f -name \"*.json\" -exec grep -q \"TODO\" {} \\;",
+     "ms": 691.674393005087,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-222",
+     "intent": "list .gz files under /home?",
+     "references": [
+      "find /home -type f -name '*.gz'"
+     ],
+     "raw": "find /home -type f -name \"*.gz\"",
+     "pred": "find /home -type f -name \"*.gz\"",
+     "ms": 366.00555000040913,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-223",
+     "intent": "count ISO images across the entire filesystem",
+     "references": [
+      "find / -type f -name '*.iso' | wc -l"
+     ],
+     "raw": "find / -type f -name \"*.iso\" | wc -l",
+     "pred": "find / -type f -name \"*.iso\" | wc -l",
+     "ms": 453.15871899947524,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-224",
+     "intent": "list all .c and .md files inside src/",
+     "references": [
+      "find src -type f \\( -name '*.c' -o -name '*.md' \\)"
+     ],
+     "raw": "find src/ -type f -name \"*.c\" -o -name \"*.md\"",
+     "pred": "find src/ -type f -name \"*.c\" -o -name \"*.md\"",
+     "ms": 566.5703220001888,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-225",
+     "intent": "find JPG images older than a year under /usr/bin",
+     "references": [
+      "find /usr/bin -type f -name '*.jpg' -mtime +365"
+     ],
+     "raw": "find /usr/bin -type f -name \"*.jpg\" -mtime +365 -exec rm {} \\;",
+     "pred": "find /usr/bin -type f -name \"*.jpg\" -mtime +365 -exec rm {} \\;",
+     "ms": 741.4707599964458,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-226",
+     "intent": "Give me .sh files in /opt ignoring the __pycache__ directory",
+     "references": [
+      "find /opt -name __pycache__ -prune -o -type f -name '*.sh' -print"
+     ],
+     "raw": "find /opt -type f -name '*.sh' -not -name '__pycache__'",
+     "pred": "find /opt -type f -name '*.sh' -not -name '__pycache__'",
+     "ms": 640.6563540003845,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-227",
+     "intent": "which are the JSON files in the config directory /etc excluding .git",
+     "references": [
+      "find /etc -name .git -prune -o -type f -name '*.json' -print"
+     ],
+     "raw": "find /etc/config -type f -name \"*.json\" -not -name \".git\"",
+     "pred": "find /etc/config -type f -name \"*.json\" -not -name \".git\"",
+     "ms": 617.6889690032112,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-228",
+     "intent": "find files that are not .js files under the web root /srv/www",
+     "references": [
+      "find /srv/www -type f ! -name '*.js'"
+     ],
+     "raw": "find /srv/www -type f -not -name \"*.js\"",
+     "pred": "find /srv/www -type f -not -name \"*.js\"",
+     "ms": 483.71730200597085,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-229",
+     "intent": "Look for files belonging to user bob in /tmp",
+     "references": [
+      "find /tmp -user bob"
+     ],
+     "raw": "find /tmp -user bob",
+     "pred": "find /tmp -user bob",
+     "ms": 249.7270199964987,
+     "ok": true,
+     "in_schema": true
+    },
+    {
+     "id": "val-230",
+     "intent": "list all .bak files under /tmp no deeper than 3 levels",
+     "references": [
+      "find /tmp -maxdepth 3 -type f -name '*.bak'"
+     ],
+     "raw": "find /tmp -type f -name \"*.bak\" -maxdepth 3",
+     "pred": "find /tmp -type f -name \"*.bak\" -maxdepth 3",
+     "ms": 541.8856190008228,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-231",
+     "intent": "look for files not accessed in 90 days in all home directories?",
+     "references": [
+      "find /home -type f -atime +90"
+     ],
+     "raw": "find /home -type f -mtime +90 -exec rm {} \\;",
+     "pred": "find /home -type f -mtime +90 -exec rm {} \\;",
+     "ms": 566.4047990067047,
+     "ok": false,
+     "in_schema": true
+    },
+    {
+     "id": "val-232",
+     "intent": "find all files under any migrations directory in the src directory",
+     "references": [
+      "find src -type f -path '*/migrations/*'"
+     ],
+     "raw": "find src -type f -name \"*.sql\" -exec rm {} \\;",
+     "pred": "find src -type f -name \"*.sql\" -exec rm {} \\;",
+     "ms": 509.2891079984838,
+     "ok": false,
+     "in_schema": false
+    }
+   ]
+  },
+  "cold": [
+   1042.6261219981825,
+   1207.6752819993999,
+   1904.0198470029281
+  ],
+  "size": 491400064,
+  "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32"
+ }
+}
