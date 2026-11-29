@@ -1,0 +1,28 @@
+{
+  "tool": "ls",
+  "description": "GNU ls: intent -> command via slot filling",
+  "span_slots": {
+    "PATH": "directory or file to list",
+    "EXT": "extension for a *.ext glob",
+    "NAME": "name fragment for a prefix* or *contains* glob",
+    "IGNORE": "pattern for -I",
+    "N": "how many entries for head/tail"
+  },
+  "class_slots": {
+    "format": ["none", "l", "g", "o", "n", "1"],
+    "all": ["none", "a", "A"],
+    "sort": ["none", "t", "S", "X", "v", "U"],
+    "time_field": ["none", "u", "c", "birth"],
+    "indicator": ["none", "F", "p"],
+    "time_style": ["none", "full-time", "long-iso"],
+    "glob_kind": ["none", "ext", "prefix", "contains", "dirs", "hidden"],
+    "ignore_kind": ["none", "ext", "exact"],
+    "path_default": [".", "~", "/", "tagged", "lex"],
+    "action": ["none", "| head -n {N}", "| tail -n {N}", "| wc -l"],
+    "flags": ["human", "reverse", "recursive", "directory", "inode", "blocks", "backups", "deref", "dirs_first"]
+  },
+  "canonical": "ls -<l|g|o|n|1><a|A><h><t|S|X|v|U><u|c><r><R><d><i><s><F|p><B><L> [--group-directories-first] [--full-time|--time-style=long-iso] [--time=birth] [-I 'pat'] [path[/glob]...] [| head -n N | tail -n N | wc -l]",
+  "out_of_schema": ["-b", "-C", "-D", "-f", "-G", "-H", "-k", "-m", "-N", "-q", "-Q", "-T", "-w", "-x", "-Z",
+                    "--zero", "--color", "--hyperlink", "--author", "--dired", "--file-type", "--si",
+                    "--block-size", "--quoting-style", "--time-style=+FORMAT", "--hide", "multiple globs"]
+}
