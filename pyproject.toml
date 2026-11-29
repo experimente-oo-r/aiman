@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiman"
+version = "0.1.0"
+description = "Tiny on-device models that turn plain-English intent into Linux commands"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["scikit-learn>=1.2", "joblib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+aiman = "aiman.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aiman*"]
+
+[tool.setuptools.package-data]
+"aiman.tools.find" = ["schema.json"]

@@ -1,0 +1,98 @@
+{
+  "tool": "find",
+  "description": "GNU find: intent -> command via slot filling",
+  "span_slots": {
+    "PATH": "starting directory",
+    "EXT": "file extension",
+    "NAME": "name or name fragment",
+    "SIZE": "size number (+unit)",
+    "TIME": "time number",
+    "USER": "owner",
+    "GROUP": "group",
+    "DEPTH": "-maxdepth number",
+    "EXCLUDE": "directory pruned",
+    "WORD": "grep pattern for -exec grep",
+    "N": "how many results",
+    "DEST": "mv/cp destination",
+    "MODE": "chmod mode",
+    "OWNER": "chown owner",
+    "FILE": "-fprint output file"
+  },
+  "class_slots": {
+    "type": [
+      "f",
+      "d",
+      "l",
+      "s",
+      "p",
+      "b",
+      "c",
+      "f,d,l",
+      "none"
+    ],
+    "action": "template, e.g. -delete | -exec grep -l '{WORD}' {} + | -print0 | xargs -0 rm -f",
+    "path_default": [
+      ".",
+      "~",
+      "/",
+      "tagged"
+    ],
+    "time_flag": [
+      "-mtime",
+      "-mmin",
+      "-atime",
+      "-amin",
+      "-ctime",
+      "-cmin",
+      "none"
+    ],
+    "time_dir": [
+      "+",
+      "-",
+      "=",
+      "none"
+    ],
+    "size_dir": [
+      "+",
+      "-",
+      "=",
+      "range",
+      "none"
+    ],
+    "perm": "-perm expression(s)",
+    "access": [
+      "-executable",
+      "-readable",
+      "-writable",
+      "! -readable",
+      "none"
+    ],
+    "name_kind": [
+      "ext",
+      "exact",
+      "contains",
+      "prefix",
+      "none"
+    ],
+    "flags": [
+      "iname",
+      "name_neg",
+      "user_neg",
+      "empty",
+      "follow",
+      "xdev",
+      "daystart"
+    ]
+  },
+  "out_of_schema": [
+    "-newer",
+    "-newermt",
+    "-regex",
+    "-path",
+    "-links",
+    "-samefile",
+    "-xtype",
+    "-fprintf",
+    "comma operator"
+  ]
+}
