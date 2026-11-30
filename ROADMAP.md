@@ -6,7 +6,7 @@ One command per release. Flag-driven tools first; mini-languages (awk, sed) last
 |---------|---------|-------|
 | 0.1 | find | done |
 | 0.2 | ls | done |
-| 0.3 | grep | patterns, recursion, context |
+| 0.3 | grep | done |
 | 0.4 | tar | create / extract / list, compression |
 | 0.5 | du, df | disk usage |
 | 0.6 | chmod, chown | permissions |

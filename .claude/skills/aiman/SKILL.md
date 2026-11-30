@@ -124,5 +124,13 @@ change, rerun `all` for every tool in `aiman list` and compare accuracy to the R
 - find's `join_intent` uses `str.capitalize()`, which lowercases paths (`~/Downloads` ->
   `~/downloads`) in ~15% of intents. Fixed in ls (cost 3 points there); find still has it.
 - Tools may import each other's lexicons (ls reuses find's EXT_LEX and EXTS).
+- grep baseline (2026-11-29): 5120 pairs, all in schema, 97.7% val, 6.9 MB, `all grep` ~80 s;
+  hand-written E2E 42/43. Multi-word patterns: core `tagger.spans` drops token positions, so
+  grep's `rules._groups` re-locates tagged words in the text (contiguous = one pattern, a comma
+  or gap starts a new one, a quoted group is taken whole from the raw text). Known gap:
+  "in the php files in <dir>" is glob vs `-r --include` depending on the dir (GLOB_DIRS).
+- The shell's `grep` may be ugrep (an alias/function); grep's fixture calls /usr/bin/grep.
+- After scaffolding a tool, `pip install -e .` again: the registry didn't see the new package
+  until the editable install was refreshed.
 - new_tool.py appends the package-data line at the end of pyproject.toml, which assumes
   `[tool.setuptools.package-data]` is still the last table.

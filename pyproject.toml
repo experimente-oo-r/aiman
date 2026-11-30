@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aimancli"
-version = "0.2.0"
+version = "0.3.0"
 description = "Tiny on-device models that turn plain-English intent into Linux commands"
 readme = "README.md"
 license = "GPL-3.0-or-later"
@@ -29,3 +29,4 @@ include = ["aiman*"]
 [tool.setuptools.package-data]
 "aiman.tools.find" = ["schema.json"]
 "aiman.tools.ls" = ["schema.json"]
+"aiman.tools.grep" = ["schema.json"]

@@ -1,0 +1,27 @@
+{
+  "tool": "grep",
+  "description": "GNU grep: intent -> command via slot filling",
+  "span_slots": {
+    "PATTERN": "search text; contiguous tagged words form one pattern, a quoted group is taken whole, separate groups become an -E alternation",
+    "PATH": "file(s) or directory to search",
+    "EXT": "extension for --include='*.ext' (recursive) or dir/*.ext (not recursive)",
+    "EXCLUDE": "directory name for --exclude-dir",
+    "CTX": "line count for -A/-B/-C",
+    "MAX": "count for -m"
+  },
+  "class_slots": {
+    "mode": ["none", "E", "F", "P"],
+    "anchor": ["none", "start", "end", "line"],
+    "named": ["none", "ip", "email", "url", "blank", "digit", "comment"],
+    "output": ["none", "l", "L", "c", "o", "q"],
+    "filename": ["none", "H", "h"],
+    "context": ["none", "A", "B", "C"],
+    "has_max": ["False", "True"],
+    "has_ext": ["False", "True"],
+    "path_default": [".", "~", "/", "tagged", "lex"],
+    "flags": ["recursive", "ignore_case", "line_number", "invert", "word", "no_messages", "binary"]
+  },
+  "canonical": "grep -<r><i><n><v><w><x><l|L|c|o|q><H|h><s><I><E|F|P> [-m N] [-A|-B|-C N] [--include='*.ext'] [--exclude-dir=name] 'pattern' path... | dir/*.ext",
+  "out_of_schema": ["stdin / pipes", "-R", "-f", "-z", "-b", "-T", "-a", "-U", "--color", "--label", "--exclude",
+                    "--null", "both -A and -B", "several --include", "several globs", "-e with non-plain patterns"]
+}

@@ -39,6 +39,7 @@ a 2-shot prompt with greedy decoding and no fine-tuning. Reproduce with `pytest 
 |------|--------|--------------------------|-----------|
 | find | v0.1   | 97.1%                    | 5.2 MB    |
 | ls   | v0.2   | 99.2%                    | 3.6 MB    |
+| grep | v0.3   | 97.7%                    | 6.9 MB    |
 
 ## Quick start
 
