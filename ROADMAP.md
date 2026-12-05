@@ -16,3 +16,4 @@ One command per release. Flag-driven tools first; mini-languages (awk, sed) last
 | 1.0 | apt | packages |
 | 1.1 | ssh, curl, ip, ss | network |
 | later | sed, awk, jq | need a small-LLM fallback |
+| final | model size | minimize shipped models (now ~2.8–6.9 MB per tool) |
