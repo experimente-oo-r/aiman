@@ -1,0 +1,25 @@
+{
+  "tool": "tar",
+  "description": "GNU tar: intent -> command via slot filling (create / extract / list)",
+  "span_slots": {
+    "ARCHIVE": "archive file name (an extension sets the compression)",
+    "FILE": "source paths (create) or archive members (extract / list)",
+    "DEST": "-C directory (extract) or the directory the archive is written to (create)",
+    "EXCLUDE": "name or extension word for --exclude",
+    "EXT": "extension for --wildcards '*.ext'",
+    "N": "--strip-components count"
+  },
+  "class_slots": {
+    "mode": ["c", "x", "t"],
+    "compress": ["none", "z", "j", "J", "zstd"],
+    "glob": ["none", "ext"],
+    "strip": ["none", "1", "num"],
+    "action": ["none", "| wc -l"],
+    "flags": ["verbose", "keep_old", "preserve", "remove_files", "dated"]
+  },
+  "canonical": "tar -<c|x|t><z|j|J><v><k><p>f ARCHIVE [--zstd] [--remove-files] [--exclude=P]... [-C DIR] [--strip-components=N] [--wildcards '*.ext'] [FILE...] [| wc -l]",
+  "derived_archive": "create without a named archive: <basename of the single source, or 'archive'>[-$(date +%F)].<ext for compression>, under DEST if given",
+  "destructive": ["--remove-files", "-C /"],
+  "out_of_schema": ["-r", "-u", "-A", "--delete", "-f -", "create with -C", "-h", "-P", "-W", "--checkpoint",
+                    "--transform", "--owner", "--group", "--listed-incremental", "-T", "-X", "pipes other than wc -l"]
+}

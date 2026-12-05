@@ -134,3 +134,11 @@ change, rerun `all` for every tool in `aiman list` and compare accuracy to the R
   until the editable install was refreshed.
 - new_tool.py appends the package-data line at the end of pyproject.toml, which assumes
   `[tool.setuptools.package-data]` is still the last table.
+- tar baseline (2026-12-03): 5482 pairs, all in schema, 99.3% val, 2.9 MB, `all tar` ~60 s;
+  hand-written E2E 22/22. Create without a named archive derives `<basename>.tar.<ext>` (rules +
+  slots.derive); compression comes from the archive extension when there is one, the classifier
+  only decides it for derived names. Plain extraction is deliberately NOT destructive (core's
+  preview would refuse to run when nothing would be overwritten); only `--remove-files` and `-C /`
+  are. Remaining misses: extension globs phrased as "YAML files" / "gzip archives" on list/extract.
+- tests/test_ls.py has 5 fast failures (validate `--block-size=xyz`, `--time=atime` round-trip,
+  out-of-schema `>`, `2>/dev/null`, `$(pwd)`) that predate tar.
